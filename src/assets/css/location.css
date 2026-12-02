@@ -1,6 +1,6 @@
 .video-frame--location {
   --frame-width: 22rem;
-  --frame-ratio: 2 / 3;
+  --frame-ratio: auto;
 }
 
 .location__layout {

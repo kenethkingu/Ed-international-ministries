@@ -15,8 +15,8 @@ src/assets/js/content.js    EDIT THIS: social links, welcome video, service time
 src/assets/js/i18n/         en.js and sw.js, all the words on the page
 src/assets/js/*.js          one small file per feature (schedule, contact, location ...)
 src/assets/css/             styles, one file per feature
-src/assets/img/             images, including location-poster.webp
-src/assets/video/           location.mp4 (the "Our Location" video)
+src/assets/img/             images, including location-poster-v2.webp
+src/assets/video/           location-v2.mp4 (the "Our Location" video)
 scripts/build.mjs           copies src to dist and generates the QR codes
 vercel.json                 Vercel settings and security headers
 ```
@@ -65,14 +65,29 @@ landmark: { en: "Next to the market", sw: "Karibu na soko" },
 
 ## Videos and poster
 
-- Welcome video (YouTube): set `welcomeVideo: { id: "xeN4KTmcri0" }`, where the
-  id is the part after `youtube.com/shorts/`. An empty id removes the video.
-  Nothing from YouTube loads until a visitor taps the play button.
-- Location video: `src/assets/video/location.mp4`, with its cover picture
-  `src/assets/img/location-poster.webp` (720 x 1080).
-- Both folders are cached for a year. When you replace the video or the poster,
-  save the new file under a new name and update the name in `src/index.html`,
-  otherwise returning visitors keep the old one.
+- Welcome video (YouTube): set `welcomeVideo: { id: "xeN4KTmcri0", poster: ... }`,
+  where the id is the part after `youtube.com/shorts/`. An empty id removes the
+  video. Nothing from YouTube loads until a visitor taps the play button.
+- Welcome cover picture (optional): save a 720 x 1280 WebP as
+  `src/assets/img/welcome-poster.webp`, then fill in the poster. Keep faces in
+  the upper half, because the play button sits at about 60 percent of the height
+  and the label at the bottom. Leave `src` empty to show the plain teal cover.
+
+  ```js
+  poster: {
+    src: "/assets/img/welcome-poster.webp",
+    width: 720,
+    height: 1280,
+    alt: { en: "Pastor welcoming visitors", sw: "Mchungaji akikaribisha wageni" },
+  },
+  ```
+
+- Location video: `src/assets/video/location-v2.mp4`, with its cover picture
+  `src/assets/img/location-poster-v2.webp`, both 720 x 1160. If the size ever
+  changes, update `width` and `height` on the `<video>` tag in `src/index.html`.
+- `/assets/video/*` is cached for a year, and so are the images. A replaced
+  video or poster must always get a new file name, and the name must be updated
+  in `src/index.html`, otherwise returning visitors keep the old one.
 
 ## Photos
 

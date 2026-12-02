@@ -20,7 +20,10 @@ export const site = {
       url: "https://www.youtube.com/@EdInternationalMinistries",
     },
   ],
-  welcomeVideo: { id: "xeN4KTmcri0" },
+  welcomeVideo: {
+    id: "xeN4KTmcri0",
+    poster: { src: "", width: 720, height: 1280, alt: { en: "", sw: "" } },
+  },
   visit: {
     schedule: [
       {

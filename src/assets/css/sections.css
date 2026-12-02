@@ -14,7 +14,7 @@
   place-items: center;
   min-height: 100vh;
   min-height: 100svh;
-  padding: 6rem 1rem 4rem;
+  padding: 4.5rem 1rem 1.5rem;
   overflow: hidden;
   text-align: center;
   color: var(--white);
@@ -67,7 +67,7 @@
 }
 
 .hero__logo {
-  width: clamp(11rem, 40vw, 16rem);
+  width: clamp(8rem, 16vh, 11rem);
   aspect-ratio: 1;
   margin-inline: auto;
   border-radius: 50%;
@@ -78,13 +78,17 @@
     0 30px 60px -20px rgba(0, 0, 0, 0.6);
 }
 
+.hero .rule {
+  margin-block: 1rem;
+}
+
 .hero .eyebrow {
-  margin-top: 2.75rem;
+  margin-top: 2rem;
   color: var(--gold-light);
 }
 
 .hero__title {
-  margin-top: 1rem;
+  margin-top: 0.5rem;
   font: 700 clamp(2.5rem, 9vw, 4.75rem) / 1.08 var(--font-serif);
   text-wrap: balance;
 }
@@ -101,13 +105,13 @@
 }
 
 .hero__verse {
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
   color: var(--mist);
   letter-spacing: 0.12em;
 }
 
 .hero__location {
-  margin-top: 1.5rem;
+  margin-top: 0.5rem;
   color: var(--mist);
 }
 
@@ -115,8 +119,8 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem;
-  margin-top: 2.25rem;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
 }
 
 .about,

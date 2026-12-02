@@ -16,6 +16,7 @@ const PATHS = {
   previous: "M15 18l-6-6 6-6",
   next: "M9 18l6-6-6-6",
   close: "M18 6L6 18M6 6l12 12",
+  play: "M8 5v14l11-7z",
 };
 
 export function icon(name) {
