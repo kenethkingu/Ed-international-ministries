@@ -93,3 +93,12 @@ export function noscriptFallback(site, dict) {
   ];
   return `<noscript>${parts.join("")}</noscript>`;
 }
+
+export function welcomePoster(video) {
+  const poster = video?.poster;
+  if (!video?.src || !poster?.src) {
+    return "";
+  }
+  const attributes = `src="${escapeHtml(poster.src)}" width="${Number(poster.width)}" height="${Number(poster.height)}" alt="${escapeHtml(poster.alt?.en ?? "")}"`;
+  return `<img class="welcome__poster" ${attributes} decoding="async">`;
+}

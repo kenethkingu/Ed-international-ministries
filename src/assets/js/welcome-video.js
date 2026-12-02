@@ -3,22 +3,45 @@ import { el } from "./dom.js";
 import { icon } from "./icons.js";
 import { translate } from "./lang.js";
 import { localized } from "./localized.js";
-import { embedUrl, validVideoId } from "./youtube.js";
 
-const IFRAME_ALLOW = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-const REFERRER_POLICY = "strict-origin-when-cross-origin";
+function captionTracks(lang) {
+  const captions = site.welcomeVideo.captions ?? [];
+  const defaultIndex = captions.findIndex((caption) => caption.lang === lang);
+  return captions.map((caption, index) =>
+    el("track", {
+      kind: "captions",
+      srclang: caption.lang,
+      label: caption.label,
+      src: caption.src,
+      default: index === defaultIndex ? "" : null,
+    }),
+  );
+}
 
-function play(frame, id, dict) {
-  const player = el("iframe", {
-    className: "welcome__player",
-    src: embedUrl(id),
-    title: translate(dict, "welcome.title"),
-    allow: IFRAME_ALLOW,
-    allowfullscreen: "",
-    referrerpolicy: REFERRER_POLICY,
-  });
-  frame.replaceChildren(player);
-  player.focus();
+function player(dict) {
+  const { src, poster, width, height } = site.welcomeVideo;
+  return el(
+    "video",
+    {
+      className: "welcome__player",
+      src,
+      poster: poster?.src || null,
+      width,
+      height,
+      controls: "",
+      playsinline: "",
+      preload: "metadata",
+      "aria-label": translate(dict, "welcome.title"),
+    },
+    [...captionTracks(document.documentElement.lang), translate(dict, "location.fallback")],
+  );
+}
+
+function play(frame, dict) {
+  const video = player(dict);
+  frame.replaceChildren(video);
+  video.focus();
+  video.play()?.catch(() => undefined);
 }
 
 function posterLayers(poster) {
@@ -30,13 +53,12 @@ function posterLayers(poster) {
       width: poster.width,
       height: poster.height,
       decoding: "async",
-      fetchpriority: "low",
     }),
     el("span", { className: "welcome__shade" }),
   ];
 }
 
-function facade(frame, id, dict) {
+function facade(frame, dict) {
   const poster = site.welcomeVideo.poster;
   const label = translate(dict, "welcome.play");
   const layers = poster?.src ? posterLayers(poster) : [];
@@ -53,29 +75,30 @@ function facade(frame, id, dict) {
       el("span", { className: "welcome__caption", "aria-hidden": "true", text: label }),
     ],
   );
-  button.addEventListener("click", () => play(frame, id, dict));
+  button.addEventListener("click", () => play(frame, dict));
   return button;
 }
 
-function ensureLinkIcon(container) {
+function prepareLink(container) {
   const link = container.querySelector(".welcome__link");
+  link.hidden = !link.getAttribute("href");
   if (!link.querySelector(".icon")) {
     link.prepend(icon("play"));
   }
 }
 
 export function renderWelcome(container, dict) {
-  const id = validVideoId(site.welcomeVideo?.id);
-  container.hidden = !id;
-  if (!id) {
+  const hasVideo = Boolean(site.welcomeVideo?.src);
+  container.hidden = !hasVideo;
+  if (!hasVideo) {
     return;
   }
-  ensureLinkIcon(container);
+  prepareLink(container);
   const frame = container.querySelector("[data-welcome-frame]");
-  const player = frame.querySelector("iframe");
-  if (player) {
-    player.title = translate(dict, "welcome.title");
+  const video = frame.querySelector("video");
+  if (video) {
+    video.setAttribute("aria-label", translate(dict, "welcome.title"));
     return;
   }
-  frame.replaceChildren(facade(frame, id, dict));
+  frame.replaceChildren(facade(frame, dict));
 }

@@ -65,21 +65,41 @@ landmark: { en: "Next to the market", sw: "Karibu na soko" },
 
 ## Videos and poster
 
-- Welcome video (YouTube): set `welcomeVideo: { id: "xeN4KTmcri0", poster: ... }`,
-  where the id is the part after `youtube.com/shorts/`. An empty id removes the
-  video. Nothing from YouTube loads until a visitor taps the play button.
-- Welcome cover picture (optional): save a 720 x 1280 WebP as
-  `src/assets/img/welcome-poster.webp`, then fill in the poster. Keep faces in
-  the upper half, because the play button sits at about 60 percent of the height
-  and the label at the bottom. Leave `src` empty to show the plain teal cover.
+- Welcome video: `src/assets/video/welcome.mp4` with its cover picture
+  `src/assets/img/welcome-poster.webp`, both 576 x 1024 (vertical 9:16). The
+  video is only downloaded after a visitor taps play. Settings are in
+  `welcomeVideo` in `content.js`. An empty `src` removes the whole video block.
+  `youtubeUrl` is the link behind the "Watch on YouTube" button.
 
   ```js
-  poster: {
-    src: "/assets/img/welcome-poster.webp",
-    width: 720,
-    height: 1280,
-    alt: { en: "Pastor welcoming visitors", sw: "Mchungaji akikaribisha wageni" },
+  welcomeVideo: {
+    src: "/assets/video/welcome.mp4",
+    poster: { src: "/assets/img/welcome-poster.webp", width: 576, height: 1024, alt: { en: "...", sw: "..." } },
+    width: 576,
+    height: 1024,
+    captions: [],
+    youtubeUrl: "https://youtube.com/shorts/xeN4KTmcri0",
   },
+  ```
+
+- Captions (optional): save a WebVTT file in `src/assets/video/` for each
+  language and list it in `captions`. The one matching the page language is
+  switched on. Leave the list empty for no captions.
+
+  ```js
+  captions: [
+    { lang: "en", label: "English", src: "/assets/video/welcome-en.vtt" },
+    { lang: "sw", label: "Kiswahili", src: "/assets/video/welcome-sw.vtt" },
+  ],
+  ```
+
+  A `.vtt` file looks like this:
+
+  ```
+  WEBVTT
+
+  00:00:01.000 --> 00:00:04.000
+  Welcome to Ed International Ministries.
   ```
 
 - Location video: `src/assets/video/location-v2.mp4`, with its cover picture
@@ -87,7 +107,7 @@ landmark: { en: "Next to the market", sw: "Karibu na soko" },
   changes, update `width` and `height` on the `<video>` tag in `src/index.html`.
 - `/assets/video/*` is cached for a year, and so are the images. A replaced
   video or poster must always get a new file name, and the name must be updated
-  in `src/index.html`, otherwise returning visitors keep the old one.
+  in `src/index.html` or `content.js`, otherwise returning visitors keep the old one.
 
 ## Photos
 

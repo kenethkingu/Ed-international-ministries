@@ -3,10 +3,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import en from "../src/assets/js/i18n/en.js";
 import { site } from "../src/assets/js/content.js";
-import { jsonLd, noscriptFallback } from "./html-fragments.mjs";
+import { jsonLd, noscriptFallback, welcomePoster } from "./html-fragments.mjs";
 import { writeQrFiles } from "./qr.mjs";
 import { resolveSiteUrl } from "./site-url.mjs";
-import { watchUrl } from "../src/assets/js/youtube.js";
+import { safeHttpsUrl } from "../src/assets/js/safe-url.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const srcDir = path.join(root, "src");
@@ -19,7 +19,8 @@ function fill(text) {
     .replaceAll("%SITE_URL%", origin)
     .replace("<!--JSON_LD-->", jsonLd(site, origin, en.meta.description))
     .replace("<!--NOSCRIPT_FALLBACK-->", noscriptFallback(site, en))
-    .replaceAll("%WELCOME_URL%", watchUrl(site.welcomeVideo?.id));
+    .replace("<!--WELCOME_POSTER-->", welcomePoster(site.welcomeVideo))
+    .replaceAll("%WELCOME_URL%", safeHttpsUrl(site.welcomeVideo?.youtubeUrl) ?? "");
 }
 
 await rm(distDir, { recursive: true, force: true });

@@ -21,8 +21,20 @@ export const site = {
     },
   ],
   welcomeVideo: {
-    id: "xeN4KTmcri0",
-    poster: { src: "", width: 720, height: 1280, alt: { en: "", sw: "" } },
+    src: "/assets/video/welcome.mp4",
+    poster: {
+      src: "/assets/img/welcome-poster.webp",
+      width: 576,
+      height: 1024,
+      alt: {
+        en: "A member of Ed International Ministries welcoming visitors",
+        sw: "Mshiriki wa Ed International Ministries akiwakaribisha wageni",
+      },
+    },
+    width: 576,
+    height: 1024,
+    captions: [],
+    youtubeUrl: "https://youtube.com/shorts/xeN4KTmcri0",
   },
   visit: {
     schedule: [
