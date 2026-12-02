@@ -34,6 +34,7 @@ export const site = {
     width: 576,
     height: 1024,
     captions: [],
+    caption: { name: "", role: { en: "", sw: "" } },
     youtubeUrl: "https://youtube.com/shorts/xeN4KTmcri0",
   },
   visit: {
@@ -87,6 +88,11 @@ export const site = {
     phones: ["+255683112244", "+255745886591", "+255652585455"],
     mapsUrl: "https://maps.app.goo.gl/FaicGDkUBHog1wge8",
     landmark: { en: "", sw: "" },
+  },
+  whatsapp: {
+    number: "",
+    comingMessage: { en: "", sw: "" },
+    prayerMessage: { en: "", sw: "" },
   },
   newHere: [],
   photos: [

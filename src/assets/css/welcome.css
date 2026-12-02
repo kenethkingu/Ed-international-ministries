@@ -126,6 +126,22 @@
   transform: translateX(-50%);
 }
 
+.welcome__leader {
+  display: grid;
+  justify-items: center;
+  width: min(100%, var(--frame-width));
+  text-align: center;
+}
+
+.welcome__leader-name {
+  color: var(--white);
+  font-weight: 700;
+}
+
+.welcome__leader-role {
+  color: var(--mist);
+}
+
 .welcome__link {
   gap: 0.5rem;
   width: min(100%, var(--frame-width));

@@ -12,7 +12,6 @@ export default {
     tagline2: "Kanisa Imara!",
     verse: "Yoshua 22:34",
     follow: "Tufuate",
-    share: "Mwalike rafiki",
     logoAlt: "Nembo ya Ed International Ministries",
     service: "Ibada ya {day} {time}",
   },
@@ -46,9 +45,12 @@ export default {
   visit: {
     title: "Ratiba za Ibada",
     callTitle: "Tupigie simu",
+    coming: "Tuambie unakuja",
+    prayer: "Tuma ombi la maombi",
   },
   newHere: {
     title: "Mgeni?",
+    start: "Mgeni? Anza hapa",
   },
   location: {
     title: "Mahali Tulipo",

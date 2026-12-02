@@ -38,6 +38,14 @@
   color: var(--mist);
 }
 
+.visit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: var(--space-4);
+}
+
 .call {
   margin-top: var(--space-4);
 }

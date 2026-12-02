@@ -115,6 +115,16 @@
   color: var(--mist);
 }
 
+.hero__newhere {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.25rem;
+  color: var(--gold-light);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
 .hero__actions {
   display: flex;
   flex-wrap: wrap;

@@ -87,6 +87,18 @@ function prepareLink(container) {
   }
 }
 
+function renderLeader(container) {
+  const leader = container.querySelector("[data-welcome-leader]");
+  const caption = site.welcomeVideo.caption;
+  const name = caption?.name ?? "";
+  const role = localized(caption?.role, document.documentElement.lang);
+  const roleNode = leader.querySelector(".welcome__leader-role");
+  leader.hidden = !name;
+  leader.querySelector(".welcome__leader-name").textContent = name;
+  roleNode.textContent = role;
+  roleNode.hidden = !role;
+}
+
 export function renderWelcome(container, dict) {
   const hasVideo = Boolean(site.welcomeVideo?.src);
   container.hidden = !hasVideo;
@@ -94,6 +106,7 @@ export function renderWelcome(container, dict) {
     return;
   }
   prepareLink(container);
+  renderLeader(container);
   const frame = container.querySelector("[data-welcome-frame]");
   const video = frame.querySelector("video");
   if (video) {

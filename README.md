@@ -51,6 +51,23 @@ They show as "Call us" buttons, in the footer, and the first one is used by the
 phones: ["+255683112244", "+255745886591"],
 ```
 
+## Tell us you are coming and prayer requests (WhatsApp)
+
+Two optional buttons appear in the "Service times" section. Each one opens a
+WhatsApp chat with your message already typed in, and each one shows only when
+the number is filled in and its message has text in the page language. Use
+digits only, in international format, with no plus sign or spaces. Use a number
+that is really on WhatsApp. The phone numbers under `visit.phones` are never
+turned into WhatsApp links.
+
+```js
+whatsapp: {
+  number: "255700000000",
+  comingMessage: { en: "Hello, I am coming this Sunday.", sw: "Habari, nakuja Jumapili hii." },
+  prayerMessage: { en: "Hello, please pray for me.", sw: "Habari, tafadhali niombee." },
+},
+```
+
 ## Directions and landmark
 
 `visit.mapsUrl` is the link behind every "Get directions" button. It must start
@@ -70,6 +87,12 @@ landmark: { en: "Next to the market", sw: "Karibu na soko" },
   video is only downloaded after a visitor taps play. Settings are in
   `welcomeVideo` in `content.js`. An empty `src` removes the whole video block.
   `youtubeUrl` is the link behind the "Watch on YouTube" button.
+  `caption` is an optional line under the video with the speaker's name and
+  role. It is hidden while `name` is empty.
+
+  ```js
+  caption: { name: "Name of the speaker", role: { en: "Pastor", sw: "Mchungaji" } },
+  ```
 
   ```js
   welcomeVideo: {
@@ -143,13 +166,30 @@ are laid out without gaps. Export each photo 1080 pixels wide as WebP.
 
 `newHere` holds questions and answers for first-time visitors. The section
 "New here?" appears only when the list has items. Write only what the church has
-confirmed.
+confirmed. When it has items, a "New here? Start here" link also appears under
+the hero buttons, and "New here?" is added to the footer links.
 
 ```js
 newHere: [
   { q: { en: "What should I wear?", sw: "Nivae nini?" }, a: { en: "...", sw: "..." } },
 ],
 ```
+
+## Hero buttons
+
+The gold button in the hero is "Get directions" (it opens `visit.mapsUrl`).
+If `mapsUrl` is empty or invalid it becomes "Service times", and it is hidden
+if there is no schedule either. The second button is "Follow us".
+
+## Keeping the site fresh
+
+- Every six months, check the service times, phone numbers, photos and the
+  Google Maps link.
+- Remove anything that is out of date instead of leaving it.
+- Ask someone who has never visited the church to try the site on a phone, and
+  note where they get stuck.
+- When you replace a video or a photo, save it under a new file name. Files are
+  cached for a year, so the same name would keep showing the old one.
 
 ## Deploy to Vercel
 

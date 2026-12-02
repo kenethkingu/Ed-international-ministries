@@ -62,12 +62,17 @@
           <p class="hero__location">Boko, Dar es Salaam, Tanzania</p>
           <a class="hero__service" href="#visit" data-service-line hidden></a>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="#follow" data-i18n="hero.follow">Follow us</a>
-            <button type="button" class="btn btn--outline" data-share data-i18n="hero.share">Share with a friend</button>
+            <a class="btn btn--primary" target="_blank" rel="noopener noreferrer" data-hero-primary data-i18n="location.directions" hidden>Get directions</a>
+            <a class="btn btn--outline" href="#follow" data-i18n="hero.follow">Follow us</a>
           </div>
+          <a class="hero__newhere" href="#new-here" data-new-here-link data-i18n="newHere.start" hidden>New here? Start here</a>
         </div>
         <div class="welcome" id="welcome">
           <div class="video-frame video-frame--welcome" data-welcome-frame><!--WELCOME_POSTER--></div>
+          <p class="welcome__leader" data-welcome-leader hidden>
+            <strong class="welcome__leader-name"></strong>
+            <span class="welcome__leader-role" hidden></span>
+          </p>
           <a class="btn btn--outline welcome__link" href="%WELCOME_URL%" target="_blank" rel="noopener noreferrer"><span data-i18n="welcome.watch">Watch on YouTube</span></a>
         </div>
       </div>

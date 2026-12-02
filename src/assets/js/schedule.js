@@ -2,11 +2,17 @@ import { site } from "./content.js";
 import { el } from "./dom.js";
 import { translate } from "./lang.js";
 import { localized } from "./localized.js";
+import { whatsappUrl } from "./whatsapp-links.js";
 
 const TIME_WORDS = [
   [/\bto\b/g, "time.to"],
   [/\bAM\b/g, "time.am"],
   [/\bPM\b/g, "time.pm"],
+];
+
+const WHATSAPP_ACTIONS = [
+  { message: "comingMessage", label: "visit.coming", className: "btn btn--primary" },
+  { message: "prayerMessage", label: "visit.prayer", className: "btn btn--outline" },
 ];
 
 export function featuredDay() {
@@ -49,15 +55,37 @@ function dayCard(day, dict, lang) {
   ]);
 }
 
+function whatsappButtons(dict, lang) {
+  const { number } = site.whatsapp;
+  return WHATSAPP_ACTIONS.flatMap((action) => {
+    const href = whatsappUrl(number, localized(site.whatsapp[action.message], lang));
+    if (!href) {
+      return [];
+    }
+    return [
+      el("a", {
+        className: action.className,
+        href,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        text: translate(dict, action.label),
+      }),
+    ];
+  });
+}
+
 export function renderSchedule(dict, lang) {
   const days = site.visit.schedule;
   if (days.length === 0) {
     return null;
   }
   const ordered = [...days.filter((day) => day.featured), ...days.filter((day) => !day.featured)];
-  return el(
+  const grid = el(
     "div",
     { className: "day-grid" },
     ordered.map((day) => dayCard(day, dict, lang)),
   );
+  const buttons = whatsappButtons(dict, lang);
+  const actions = buttons.length > 0 ? [el("div", { className: "visit-actions" }, buttons)] : [];
+  return el("div", { className: "schedule" }, [grid, ...actions]);
 }

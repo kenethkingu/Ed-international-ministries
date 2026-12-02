@@ -12,7 +12,6 @@ export default {
     tagline2: "A Strong Church!",
     verse: "Joshua 22:34",
     follow: "Follow us",
-    share: "Share with a friend",
     logoAlt: "Ed International Ministries logo",
     service: "{day} service {time}",
   },
@@ -46,9 +45,12 @@ export default {
   visit: {
     title: "Service times",
     callTitle: "Call us",
+    coming: "Tell us you are coming",
+    prayer: "Send a prayer request",
   },
   newHere: {
     title: "New here?",
+    start: "New here? Start here",
   },
   location: {
     title: "Our Location",
