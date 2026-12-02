@@ -1,0 +1,45 @@
+.video-frame--location {
+  --frame-width: 22rem;
+  --frame-ratio: 2 / 3;
+}
+
+.location__layout {
+  display: grid;
+  gap: 2rem;
+  justify-items: center;
+}
+
+.location__details {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+}
+
+.location__address {
+  font: 700 clamp(1.5rem, 5vw, 2rem) / 1.25 var(--font-serif);
+  color: var(--heading);
+}
+
+.location__landmark {
+  max-width: 28rem;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+@media (min-width: 48rem) {
+  .location__layout {
+    grid-template-columns: auto 1fr;
+    gap: 3.5rem;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .location__details {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .video-frame--location {
+    margin-inline: 0;
+  }
+}

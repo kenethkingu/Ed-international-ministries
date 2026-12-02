@@ -1,0 +1,119 @@
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery__item {
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+}
+
+.gallery__item:first-child {
+  grid-column: 1 / -1;
+}
+
+.gallery__item:last-child:nth-child(even) {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+
+.gallery__tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--teal-900);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gallery__tile:hover,
+.gallery__tile:focus-visible {
+  transform: scale(1.02);
+}
+
+.gallery__tile:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--teal-800);
+}
+
+.gallery__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery__icon {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: rgba(6, 48, 63, 0.85);
+  color: var(--white);
+}
+
+.gallery__icon .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery__tile:hover,
+  .gallery__tile:focus-visible {
+    transform: none;
+  }
+}
+
+@media (min-width: 48rem) {
+  .gallery__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .gallery__item:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+
+  .gallery__item:last-child:nth-child(even) {
+    grid-column: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .gallery__item:nth-child(3n + 1):last-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .gallery__item:nth-child(3n + 2):last-child {
+    grid-column: span 2;
+    aspect-ratio: auto;
+  }
+
+  .gallery__item:nth-child(2):last-child {
+    grid-column: auto;
+    grid-row: span 2;
+  }
+
+  .gallery__item:first-child:nth-last-child(2) {
+    aspect-ratio: 4 / 3;
+  }
+}

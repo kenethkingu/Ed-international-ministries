@@ -1,3 +1,4 @@
+import { phoneFooterItems } from "./contact.js";
 import { site } from "./content.js";
 import { el } from "./dom.js";
 import { translate } from "./lang.js";
@@ -51,5 +52,5 @@ export function renderLinks(list) {
   const items = site.socials.map((social) =>
     el("li", {}, [externalLink({ href: social.url, text: social.name })]),
   );
-  list.replaceChildren(...items);
+  list.replaceChildren(...items, ...phoneFooterItems());
 }

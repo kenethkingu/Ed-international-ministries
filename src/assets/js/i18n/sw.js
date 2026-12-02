@@ -14,6 +14,7 @@ export default {
     follow: "Tufuate",
     share: "Mwalike rafiki",
     logoAlt: "Nembo ya Ed International Ministries",
+    service: "Ibada ya {day} {time}",
   },
   about: {
     eyebrow: "Kuhusu sisi",
@@ -32,10 +33,42 @@ export default {
     download: "Pakua msimbo wa QR",
     share: "Mwalike rafiki",
   },
+  time: {
+    to: "hadi",
+    am: "asubuhi",
+    pm: "jioni",
+  },
+  welcome: {
+    play: "Cheza video ya makaribisho",
+    title: "Video ya makaribisho kutoka Ed International Ministries",
+    watch: "Tazama kwenye YouTube",
+  },
   visit: {
-    title: "Tutembelee",
+    title: "Ratiba za Ibada",
+    callTitle: "Tupigie simu",
+  },
+  newHere: {
+    title: "Mgeni?",
+  },
+  location: {
+    title: "Mahali Tulipo",
     directions: "Pata maelekezo",
-    whatsapp: "Tuma ujumbe kwa WhatsApp",
+    videoLabel: "Video inayoonyesha mahali Ed International Ministries ilipo kwenye ramani",
+    fallback: "Kivinjari chako hakiwezi kucheza video hii.",
+  },
+  gallery: {
+    title: "Picha",
+    position: "Picha {n} kati ya {total}",
+    counter: "{n} / {total}",
+    enlarge: "Kuza picha",
+    previous: "Picha iliyotangulia",
+    next: "Picha inayofuata",
+    close: "Funga",
+  },
+  actionBar: {
+    label: "Vitendo vya haraka",
+    directions: "Maelekezo",
+    call: "Piga simu",
   },
   share: {
     text: "Ed International Ministries - Familia Imara, Kanisa Imara!",

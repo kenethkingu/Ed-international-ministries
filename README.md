@@ -1,35 +1,119 @@
 # Ed International Ministries: invitation site
 
 A small static site that invites people to the church and sends them to the
-Instagram, TikTok and YouTube pages. It has no framework. English and Swahili
+Instagram, TikTok and YouTube pages, and shows the service times and
+where to find the church. It has no framework. English and Swahili
 are built in, and the site opens in Swahili for visitors whose phone is set to
 Swahili.
 
 ## Structure
 
 ```
-src/index.html            page
-src/assets/js/content.js  EDIT THIS: social links and visit details
-src/assets/js/i18n/       en.js and sw.js, all the words on the page
-src/assets/css/           styles
-scripts/build.mjs         copies src to dist and generates the QR codes
-vercel.json               Vercel settings and security headers
+src/index.html              page
+src/assets/js/content.js    EDIT THIS: social links, welcome video, service times,
+                            phones, map link, landmark, photos, "New here" answers
+src/assets/js/i18n/         en.js and sw.js, all the words on the page
+src/assets/js/*.js          one small file per feature (schedule, contact, location ...)
+src/assets/css/             styles, one file per feature
+src/assets/img/             images, including location-poster.webp
+src/assets/video/           location.mp4 (the "Our Location" video)
+scripts/build.mjs           copies src to dist and generates the QR codes
+vercel.json                 Vercel settings and security headers
 ```
 
-## Adding service times, address and phone
+Everything is edited in `src/assets/js/content.js`. A section with no data is
+hidden completely.
 
-Open `src/assets/js/content.js` and fill in `visit`. The "Visit us" section
-appears by itself once there is something in it:
+## Service times
+
+`visit.schedule` lists the days shown in the "Service times" section. The day
+marked `featured: true` is shown first as the large card, with its `main`
+service and its `slots` underneath. Write times in English style
+(`"7:30 to 11 AM"`, `"3 to 4 PM"`); the Swahili page converts the words
+automatically. The same data feeds the opening hours that search engines read.
 
 ```js
-visit: {
-  times: [
-    { label: { en: "Sunday Service", sw: "Ibada ya Jumapili" }, time: "9:00 AM" },
+{
+  day: { en: "Tuesday", sw: "Jumanne" },
+  slots: [
+    { time: "3 to 4 PM", label: { en: "Prayers for the Sick and Needy", sw: "Kuwaombea Wagonjwa/Wahitaji" } },
   ],
-  address: "Street name, Boko, Dar es Salaam",
-  mapsUrl: "https://maps.google.com/?q=...",
-  whatsapp: "+255 7XX XXX XXX",
 },
+```
+
+## Phones
+
+`visit.phones` is a list of numbers in international format with no spaces.
+They show as "Call us" buttons, in the footer, and the first one is used by the
+"Call" button on the phone action bar.
+
+```js
+phones: ["+255683112244", "+255745886591"],
+```
+
+## Directions and landmark
+
+`visit.mapsUrl` is the link behind every "Get directions" button. It must start
+with `https://`. Replace it if the pin on Google Maps ever changes. If it is
+empty or invalid, the buttons are hidden.
+
+`visit.landmark` is one optional line shown under the address in "Our Location":
+
+```js
+landmark: { en: "Next to the market", sw: "Karibu na soko" },
+```
+
+## Videos and poster
+
+- Welcome video (YouTube): set `welcomeVideo: { id: "xeN4KTmcri0" }`, where the
+  id is the part after `youtube.com/shorts/`. An empty id removes the video.
+  Nothing from YouTube loads until a visitor taps the play button.
+- Location video: `src/assets/video/location.mp4`, with its cover picture
+  `src/assets/img/location-poster.webp` (720 x 1080).
+- Both folders are cached for a year. When you replace the video or the poster,
+  save the new file under a new name and update the name in `src/index.html`,
+  otherwise returning visitors keep the old one.
+
+## Photos
+
+The "Photos" section shows the pictures in `photos`. Leave the list empty to
+hide the section. Tapping a photo opens it large, with Previous, Next and Close
+buttons, arrow keys and swiping.
+
+```js
+photos: [
+  {
+    src: "/assets/img/gallery-1.webp",
+    width: 1080,
+    height: 586,
+    alt: { en: "The congregation worshipping", sw: "Waumini wakiabudu" },
+    focus: "50% 25%",
+  },
+],
+```
+
+- `src`: path of the picture inside `src/assets/img/`.
+- `width` and `height`: the real size of the file in pixels.
+- `alt`: a short, meaningful description in both languages. It is also the caption.
+- `focus` (optional): which part of the picture stays in view when it is cropped
+  into a tile, as `"horizontal% vertical%"`. The default is `"50% 35%"`, which
+  keeps heads in frame. Use a smaller second number (for example `"50% 15%"`) to
+  show more of the top, or a larger one to show more of the bottom.
+
+To add a photo, copy the file into `src/assets/img/`, then add one more entry.
+The first photo is shown largest. Four to six photos look best, and up to twelve
+are laid out without gaps. Export each photo 1080 pixels wide as WebP.
+
+## New here
+
+`newHere` holds questions and answers for first-time visitors. The section
+"New here?" appears only when the list has items. Write only what the church has
+confirmed.
+
+```js
+newHere: [
+  { q: { en: "What should I wear?", sw: "Nivae nini?" }, a: { en: "...", sw: "..." } },
+],
 ```
 
 ## Deploy to Vercel
@@ -54,6 +138,6 @@ share image and sitemap should use a different address.
 
 ## Notes
 
-- The Swahili text is a first translation. Please have someone from the church read it.
+- The Swahili text is a first translation, including the Swahili versions of the times ("asubuhi", "alasiri"). Please have someone from the church read it.
 - English wording follows the Instagram page.
 - The QR codes are plain and have no logo. They never expire.

@@ -27,6 +27,13 @@
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/sections.css">
+  <link rel="stylesheet" href="/assets/css/welcome.css">
+  <link rel="stylesheet" href="/assets/css/schedule.css">
+  <link rel="stylesheet" href="/assets/css/new-here.css">
+  <link rel="stylesheet" href="/assets/css/location.css">
+  <link rel="stylesheet" href="/assets/css/gallery.css">
+  <link rel="stylesheet" href="/assets/css/lightbox.css">
+  <link rel="stylesheet" href="/assets/css/action-bar.css">
   <!--JSON_LD-->
 </head>
 <body>
@@ -41,25 +48,32 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__content">
-        <img class="hero__logo" src="/assets/img/logo.webp" width="560" height="560" alt="Ed International Ministries logo" data-i18n-alt="hero.logoAlt" fetchpriority="high">
-        <p class="eyebrow" data-i18n="hero.eyebrow">Welcome</p>
-        <h1 class="hero__title" id="hero-title">Ed International Ministries</h1>
-        <span class="rule" aria-hidden="true"></span>
-        <p class="hero__tagline">
-          <span data-i18n="hero.tagline1">A Strong Family,</span>
-          <span class="accent" data-i18n="hero.tagline2">A Strong Church!</span>
-        </p>
-        <p class="hero__verse" data-i18n="hero.verse">Joshua 22:34</p>
-        <p class="hero__location">Boko, Dar es Salaam, Tanzania</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#follow" data-i18n="hero.follow">Follow us</a>
-          <button type="button" class="btn btn--outline" data-share data-i18n="hero.share">Share with a friend</button>
+      <div class="hero__inner">
+        <div class="hero__content">
+          <img class="hero__logo" src="/assets/img/logo.webp" width="560" height="560" alt="Ed International Ministries logo" data-i18n-alt="hero.logoAlt" fetchpriority="high">
+          <p class="eyebrow" data-i18n="hero.eyebrow">Welcome</p>
+          <h1 class="hero__title" id="hero-title">Ed International Ministries</h1>
+          <span class="rule" aria-hidden="true"></span>
+          <p class="hero__tagline">
+            <span data-i18n="hero.tagline1">A Strong Family,</span>
+            <span class="accent" data-i18n="hero.tagline2">A Strong Church!</span>
+          </p>
+          <p class="hero__verse" data-i18n="hero.verse">Joshua 22:34</p>
+          <p class="hero__location">Boko, Dar es Salaam, Tanzania</p>
+          <a class="hero__service" href="#visit" data-service-line hidden></a>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#follow" data-i18n="hero.follow">Follow us</a>
+            <button type="button" class="btn btn--outline" data-share data-i18n="hero.share">Share with a friend</button>
+          </div>
+        </div>
+        <div class="welcome" id="welcome">
+          <div class="video-frame video-frame--welcome" data-welcome-frame></div>
+          <a class="welcome__link" href="%WELCOME_URL%" target="_blank" rel="noopener noreferrer" data-i18n="welcome.watch">Watch on YouTube</a>
         </div>
       </div>
     </section>
 
-    <section class="about" id="about" aria-labelledby="about-title">
+    <section class="about" id="about" aria-labelledby="about-title" data-reveal>
       <div class="container">
         <p class="eyebrow" data-i18n="about.eyebrow">About us</p>
         <h2 class="about__title" id="about-title">Ed International Ministries</h2>
@@ -68,17 +82,69 @@
       </div>
     </section>
 
-    <section class="follow" id="follow" aria-labelledby="follow-title">
+    <section class="section visit" id="visit" aria-labelledby="visit-title" data-tone="dark" data-reveal hidden>
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="visit-title" data-i18n="visit.title">Service times</h2>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <div data-visit-body></div>
+      </div>
+    </section>
+
+    <section class="section new-here" id="new-here" aria-labelledby="new-here-title" data-tone="light" data-reveal hidden>
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="new-here-title" data-i18n="newHere.title">New here?</h2>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <div class="faq" data-new-here-list></div>
+      </div>
+    </section>
+
+    <section class="section location" id="location" aria-labelledby="location-title" data-tone="paper" data-reveal>
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="location-title" data-i18n="location.title">Our Location</h2>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <div class="location__layout">
+          <div class="video-frame video-frame--location">
+            <video controls playsinline preload="none" poster="/assets/img/location-poster.webp" width="720" height="1080" aria-label="Video showing where Ed International Ministries is on the map" data-i18n-label="location.videoLabel">
+              <source src="/assets/video/location.mp4" type="video/mp4">
+              <span data-i18n="location.fallback">Your browser cannot play this video.</span>
+            </video>
+          </div>
+          <div class="location__details">
+            <p class="location__address">Boko, Dar es Salaam, Tanzania</p>
+            <p class="location__landmark" data-location-landmark hidden></p>
+            <a class="btn btn--primary" target="_blank" rel="noopener noreferrer" data-location-directions data-i18n="location.directions" hidden>Get directions</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery" id="gallery" aria-labelledby="gallery-title" data-tone="light" data-reveal hidden>
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="gallery-title" data-i18n="gallery.title">Photos</h2>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <ul class="gallery__grid" data-gallery-list></ul>
+      </div>
+    </section>
+
+    <section class="follow" id="follow" aria-labelledby="follow-title" data-reveal>
       <div class="container">
         <div class="section-head">
           <h2 class="section-title" id="follow-title" data-i18n="follow.title">Follow us</h2>
           <span class="rule" aria-hidden="true"></span>
         </div>
-        <div class="cards" id="follow-cards"><!--SOCIAL_NOSCRIPT--></div>
+        <div class="cards" id="follow-cards"><!--NOSCRIPT_FALLBACK--></div>
       </div>
     </section>
 
-    <section class="invite" id="invite" aria-labelledby="invite-title">
+    <section class="invite" id="invite" aria-labelledby="invite-title" data-reveal>
       <div class="container invite__panel">
         <div class="qr-frame">
           <img class="qr" src="/qr/site.svg" width="220" height="220" alt="QR code that opens this page" data-i18n-alt="invite.qrAlt" loading="lazy" decoding="async">
@@ -94,13 +160,6 @@
       </div>
     </section>
 
-    <section class="visit" id="visit" aria-labelledby="visit-title" hidden>
-      <div class="container">
-        <h2 class="section-title" id="visit-title" data-i18n="visit.title">Visit us</h2>
-        <span class="rule" aria-hidden="true"></span>
-        <div data-visit-body></div>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
@@ -110,6 +169,11 @@
       <ul class="footer__links" id="footer-links"></ul>
     </div>
   </footer>
+
+  <nav class="action-bar" aria-label="Quick actions" data-i18n-label="actionBar.label" data-action-bar hidden>
+    <a class="btn btn--primary" target="_blank" rel="noopener noreferrer" data-bar-directions data-i18n="actionBar.directions" hidden>Directions</a>
+    <a class="btn btn--outline" data-bar-call data-i18n="actionBar.call" hidden>Call</a>
+  </nav>
 
   <script type="module" src="/assets/js/main.js"></script>
 </body>

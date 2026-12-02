@@ -14,6 +14,7 @@ export default {
     follow: "Follow us",
     share: "Share with a friend",
     logoAlt: "Ed International Ministries logo",
+    service: "{day} service {time}",
   },
   about: {
     eyebrow: "About us",
@@ -32,10 +33,42 @@ export default {
     download: "Download QR code",
     share: "Share with a friend",
   },
+  time: {
+    to: "to",
+    am: "AM",
+    pm: "PM",
+  },
+  welcome: {
+    play: "Play welcome video",
+    title: "Welcome video from Ed International Ministries",
+    watch: "Watch on YouTube",
+  },
   visit: {
-    title: "Visit us",
+    title: "Service times",
+    callTitle: "Call us",
+  },
+  newHere: {
+    title: "New here?",
+  },
+  location: {
+    title: "Our Location",
     directions: "Get directions",
-    whatsapp: "Chat on WhatsApp",
+    videoLabel: "Video showing where Ed International Ministries is on the map",
+    fallback: "Your browser cannot play this video.",
+  },
+  gallery: {
+    title: "Photos",
+    position: "Photo {n} of {total}",
+    counter: "{n} / {total}",
+    enlarge: "Enlarge photo",
+    previous: "Previous photo",
+    next: "Next photo",
+    close: "Close",
+  },
+  actionBar: {
+    label: "Quick actions",
+    directions: "Directions",
+    call: "Call",
   },
   share: {
     text: "Ed International Ministries - A Strong Family, A Strong Church!",

@@ -3,24 +3,27 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import en from "../src/assets/js/i18n/en.js";
 import { site } from "../src/assets/js/content.js";
-import { jsonLd, socialNoscript } from "./html-fragments.mjs";
+import { jsonLd, noscriptFallback } from "./html-fragments.mjs";
 import { writeQrFiles } from "./qr.mjs";
 import { resolveSiteUrl } from "./site-url.mjs";
+import { watchUrl } from "../src/assets/js/youtube.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const srcDir = path.join(root, "src");
 const distDir = path.join(root, "dist");
 const origin = resolveSiteUrl();
+const JUNK_SUFFIX = ":Zone.Identifier";
 
 function fill(text) {
   return text
     .replaceAll("%SITE_URL%", origin)
     .replace("<!--JSON_LD-->", jsonLd(site, origin, en.meta.description))
-    .replace("<!--SOCIAL_NOSCRIPT-->", socialNoscript(site));
+    .replace("<!--NOSCRIPT_FALLBACK-->", noscriptFallback(site, en))
+    .replaceAll("%WELCOME_URL%", watchUrl(site.welcomeVideo?.id));
 }
 
 await rm(distDir, { recursive: true, force: true });
-await cp(srcDir, distDir, { recursive: true });
+await cp(srcDir, distDir, { recursive: true, filter: (source) => !source.endsWith(JUNK_SUFFIX) });
 
 for (const file of ["index.html", "robots.txt"]) {
   const target = path.join(distDir, file);

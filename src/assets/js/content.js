@@ -20,10 +20,105 @@ export const site = {
       url: "https://www.youtube.com/@EdInternationalMinistries",
     },
   ],
+  welcomeVideo: { id: "xeN4KTmcri0" },
   visit: {
-    times: [],
-    address: "",
-    mapsUrl: "",
-    whatsapp: "",
+    schedule: [
+      {
+        day: { en: "Sunday", sw: "Jumapili" },
+        featured: true,
+        main: {
+          time: "7:30 to 11 AM",
+          label: { en: "Sunday Main Service", sw: "Ibada Kuu ya Jumapili" },
+        },
+        slots: [
+          { time: "7:30 AM", label: { en: "Prayers", sw: "Maombi" } },
+          { time: "8 to 9 AM", label: { en: "Sunday School", sw: "Sunday School" } },
+          { time: "9 to 10 AM", label: { en: "Praise Service", sw: "Ibada ya Sifa" } },
+          {
+            time: "10 to 11 AM",
+            label: { en: "Teaching of the Word of God", sw: "Fundisho la Neno la Mungu" },
+          },
+        ],
+      },
+      {
+        day: { en: "Tuesday", sw: "Jumanne" },
+        slots: [
+          {
+            time: "3 to 4 PM",
+            label: { en: "Prayers for the Sick and Needy", sw: "Kuwaombea Wagonjwa/Wahitaji" },
+          },
+        ],
+      },
+      {
+        day: { en: "Wednesday", sw: "Jumatano" },
+        slots: [
+          {
+            time: "4 to 6 PM",
+            label: { en: "Bible Study", sw: "Mafundisho ya Neno la Mungu" },
+          },
+        ],
+      },
+      {
+        day: { en: "Friday", sw: "Ijumaa" },
+        slots: [{ time: "4 to 6 PM", label: { en: "Friday Prayers", sw: "Maombi" } }],
+      },
+      {
+        day: { en: "Saturday", sw: "Jumamosi" },
+        slots: [
+          { time: "1 to 4 PM", label: { en: "Praise & Worship", sw: "Sifa na Kuabudu" } },
+        ],
+      },
+    ],
+    phones: ["+255683112244", "+255745886591", "+255652585455"],
+    mapsUrl: "https://maps.app.goo.gl/FaicGDkUBHog1wge8",
+    landmark: { en: "", sw: "" },
   },
+  newHere: [],
+  photos: [
+    {
+      src: "/assets/img/gallery-1.webp",
+      width: 1080,
+      height: 586,
+      alt: {
+        en: "A smiling member of the congregation among children and worshippers",
+        sw: "Mshiriki wa kanisa akitabasamu kati ya watoto na waabudu",
+      },
+    },
+    {
+      src: "/assets/img/gallery-2.webp",
+      width: 1080,
+      height: 586,
+      alt: {
+        en: "Young worshippers praying with eyes closed",
+        sw: "Vijana wakiomba kwa macho yamefumba",
+      },
+    },
+    {
+      src: "/assets/img/gallery-3.webp",
+      width: 1080,
+      height: 586,
+      alt: {
+        en: "Congregation praising and dancing during worship",
+        sw: "Waumini wakisifu na kucheza wakati wa ibada",
+      },
+    },
+    {
+      src: "/assets/img/gallery-4.webp",
+      width: 1080,
+      height: 586,
+      alt: {
+        en: "Worship leaders singing and praying at the front",
+        sw: "Waongoza ibada wakiimba na kuomba mbele",
+      },
+    },
+    {
+      src: "/assets/img/gallery-5.webp",
+      width: 1080,
+      height: 586,
+      alt: {
+        en: "Worshippers lifting their hands in prayer",
+        sw: "Waabudu wakiinua mikono kwa maombi",
+      },
+    },
+  ],
 };

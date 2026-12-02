@@ -1,0 +1,81 @@
+.day-grid {
+  display: grid;
+  gap: 1.25rem;
+  text-align: left;
+}
+
+.day-card__time {
+  color: var(--gold);
+  font: 700 clamp(2rem, 7vw, 3.25rem) / 1.1 var(--font-serif);
+}
+
+.day-card__label {
+  margin-bottom: 0.5rem;
+  color: var(--mist);
+  font-size: 1.15rem;
+}
+
+.slot-list {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slot-list__item {
+  display: flex;
+  flex-direction: column;
+}
+
+.slot-list__time {
+  font-weight: 700;
+  color: var(--white);
+}
+
+.slot-list__item span {
+  color: var(--mist);
+}
+
+.call {
+  margin-top: var(--space-4);
+}
+
+.call__title {
+  font: 600 1.5rem/1.3 var(--font-serif);
+}
+
+.call__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .day-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .day-grid > .card--featured {
+    grid-column: 1 / -1;
+  }
+
+  .card--featured .slot-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .day-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .card--featured .slot-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
