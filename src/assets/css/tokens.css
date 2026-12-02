@@ -23,6 +23,15 @@
   --space-6: 6rem;
   --maxw: 68rem;
 
+  --duration-fast: 0.15s;
+  --duration-hero: 0.35s;
+  --duration-medium: 0.5s;
+  --stagger: 60ms;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --lift: -2px;
+  --press: 2px;
+  --anchor-offset: 1rem;
+
   --shadow-soft: 0 18px 40px -18px rgba(6, 48, 63, 0.45);
   --focus: var(--gold);
 }

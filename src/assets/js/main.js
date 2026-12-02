@@ -28,7 +28,31 @@ const footerLinks = document.querySelector("#footer-links");
 const toggles = document.querySelectorAll("[data-lang]");
 const toned = [visitSection, newHereSection, locationSection, gallerySection];
 
+const SWITCHING_CLASS = "is-switching";
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+const MS_PER_SECOND = 1000;
+
 let current = initialLanguage();
+
+function fadeDuration() {
+  const value = getComputedStyle(document.documentElement).getPropertyValue("--duration-fast");
+  return Number.parseFloat(value) * MS_PER_SECOND;
+}
+
+function switchLanguage(code) {
+  if (code === current || document.body.classList.contains(SWITCHING_CLASS)) {
+    return;
+  }
+  if (globalThis.matchMedia(REDUCED_MOTION).matches) {
+    setLanguage(code);
+    return;
+  }
+  document.body.classList.add(SWITCHING_CLASS);
+  setTimeout(() => {
+    setLanguage(code);
+    document.body.classList.remove(SWITCHING_CLASS);
+  }, fadeDuration());
+}
 
 function setLanguage(code) {
   current = code;
@@ -54,7 +78,7 @@ function setLanguage(code) {
 for (const button of toggles) {
   button.addEventListener("click", () => {
     saveLanguage(button.dataset.lang);
-    setLanguage(button.dataset.lang);
+    switchLanguage(button.dataset.lang);
   });
 }
 

@@ -1,0 +1,111 @@
+.hero .eyebrow,
+.hero__title,
+.hero__tagline,
+.hero__location,
+.hero__actions {
+  animation: rise var(--duration-hero) var(--ease-out) calc(var(--step) * var(--stagger)) both;
+}
+
+.hero .eyebrow {
+  --step: 0;
+}
+
+.hero__title {
+  --step: 1;
+}
+
+.hero__tagline {
+  --step: 2;
+}
+
+.hero__location {
+  --step: 3;
+}
+
+.hero__actions {
+  --step: 4;
+}
+
+.welcome {
+  animation-duration: var(--duration-hero);
+  animation-timing-function: var(--ease-out);
+}
+
+.reveal .rule {
+  transform: scaleX(0);
+  transition: transform var(--duration-medium) var(--ease-out) var(--stagger);
+}
+
+.reveal.is-visible .rule {
+  transform: none;
+}
+
+.reveal .day-card {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity var(--duration-medium) var(--ease-out),
+    transform var(--duration-medium) var(--ease-out);
+  transition-delay: calc(var(--card-step, 0) * var(--stagger));
+}
+
+.reveal.is-visible .day-card {
+  opacity: 1;
+  transform: none;
+}
+
+.day-grid > :nth-child(2) {
+  --card-step: 1;
+}
+
+.day-grid > :nth-child(3) {
+  --card-step: 2;
+}
+
+.day-grid > :nth-child(4) {
+  --card-step: 3;
+}
+
+.day-grid > :nth-child(n + 5) {
+  --card-step: 4;
+}
+
+.gallery__tile:hover {
+  transform: none;
+}
+
+@media (hover: hover) {
+  .btn:hover,
+  .gallery__tile:hover {
+    transform: translateY(var(--lift));
+  }
+}
+
+.btn:active,
+.gallery__tile:active {
+  transform: translateY(var(--press));
+}
+
+main,
+.footer {
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.is-switching main,
+.is-switching .footer {
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover,
+  .btn:active,
+  .gallery__tile:hover,
+  .gallery__tile:active {
+    transform: none;
+  }
+
+  .is-switching main,
+  .is-switching .footer {
+    opacity: 1;
+  }
+}

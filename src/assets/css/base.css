@@ -41,6 +41,10 @@ html {
   scroll-behavior: smooth;
 }
 
+section[id] {
+  scroll-margin-top: var(--anchor-offset);
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
