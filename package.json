@@ -1,0 +1,16 @@
+{
+  "name": "eim-invite-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Invitation page for Ed International Ministries",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

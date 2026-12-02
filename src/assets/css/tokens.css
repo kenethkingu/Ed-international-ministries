@@ -1,0 +1,28 @@
+:root {
+  --teal-900: #06303f;
+  --teal-800: #0a3d52;
+  --teal-700: #0e5470;
+  --teal-100: #eaf3f6;
+  --gold: #e0a526;
+  --gold-light: #f5d283;
+  --gold-hover: #ecb53a;
+  --gold-dark: #b8820f;
+  --ink: #10212b;
+  --ink-soft: #3a5260;
+  --mist: #bedce8;
+  --white: #ffffff;
+
+  --font-serif: "Lora", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --radius-lg: 1.5rem;
+  --radius-md: 1rem;
+  --radius-pill: 999px;
+
+  --space-4: 2.5rem;
+  --space-6: 6rem;
+  --maxw: 68rem;
+
+  --shadow-soft: 0 18px 40px -18px rgba(6, 48, 63, 0.45);
+  --focus: var(--gold);
+}

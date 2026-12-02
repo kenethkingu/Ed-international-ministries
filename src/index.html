@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ed International Ministries | A Strong Family, A Strong Church!</title>
+  <meta name="description" content="Is a lively Pentecostal church where you can experience powerful, meaningful worship and the preaching and teaching of the truth of the Word of God!">
+  <meta name="theme-color" content="#0a3d52">
+  <link rel="canonical" href="%SITE_URL%/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ed International Ministries">
+  <meta property="og:title" content="Ed International Ministries | A Strong Family, A Strong Church!">
+  <meta property="og:description" content="Is a lively Pentecostal church where you can experience powerful, meaningful worship and the preaching and teaching of the truth of the Word of God!">
+  <meta property="og:url" content="%SITE_URL%/">
+  <meta property="og:image" content="%SITE_URL%/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ed International Ministries logo and the words A Strong Family, A Strong Church!">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/lora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/sections.css">
+  <!--JSON_LD-->
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="topbar">
+    <div class="lang" role="group" aria-label="Language" data-i18n-label="languageLabel">
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <button type="button" data-lang="sw" lang="sw" aria-label="Kiswahili" aria-pressed="false">SW</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__content">
+        <img class="hero__logo" src="/assets/img/logo.webp" width="560" height="560" alt="Ed International Ministries logo" data-i18n-alt="hero.logoAlt" fetchpriority="high">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Welcome</p>
+        <h1 class="hero__title" id="hero-title">Ed International Ministries</h1>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="hero__tagline">
+          <span data-i18n="hero.tagline1">A Strong Family,</span>
+          <span class="accent" data-i18n="hero.tagline2">A Strong Church!</span>
+        </p>
+        <p class="hero__verse" data-i18n="hero.verse">Joshua 22:34</p>
+        <p class="hero__location">Boko, Dar es Salaam, Tanzania</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#follow" data-i18n="hero.follow">Follow us</a>
+          <button type="button" class="btn btn--outline" data-share data-i18n="hero.share">Share with a friend</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <p class="eyebrow" data-i18n="about.eyebrow">About us</p>
+        <h2 class="about__title" id="about-title">Ed International Ministries</h2>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="about__body" data-i18n="about.body">Is a lively Pentecostal church where you can experience powerful, meaningful worship and the preaching and teaching of the truth of the Word of God!</p>
+      </div>
+    </section>
+
+    <section class="follow" id="follow" aria-labelledby="follow-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="follow-title" data-i18n="follow.title">Follow us</h2>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <div class="cards" id="follow-cards"><!--SOCIAL_NOSCRIPT--></div>
+      </div>
+    </section>
+
+    <section class="invite" id="invite" aria-labelledby="invite-title">
+      <div class="container invite__panel">
+        <div class="qr-frame">
+          <img class="qr" src="/qr/site.svg" width="220" height="220" alt="QR code that opens this page" data-i18n-alt="invite.qrAlt" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <h2 class="invite__title" id="invite-title" data-i18n="invite.title">Invite someone</h2>
+          <p class="invite__scan" data-i18n="invite.scan">Scan to open this page</p>
+          <div class="invite__actions">
+            <button type="button" class="btn btn--primary" data-share data-i18n="invite.share">Share with a friend</button>
+            <a class="btn btn--outline btn--outline-dark" href="/qr/site.svg" download="ed-international-ministries-qr.svg" data-i18n="invite.download">Download QR code</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="visit" aria-labelledby="visit-title" hidden>
+      <div class="container">
+        <h2 class="section-title" id="visit-title" data-i18n="visit.title">Visit us</h2>
+        <span class="rule" aria-hidden="true"></span>
+        <div data-visit-body></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__name">Ed International Ministries</p>
+      <p>Boko, Dar es Salaam, Tanzania</p>
+      <ul class="footer__links" id="footer-links"></ul>
+    </div>
+  </footer>
+
+  <script type="module" src="/assets/js/main.js"></script>
+</body>
+</html>
