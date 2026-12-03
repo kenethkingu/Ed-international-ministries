@@ -96,7 +96,37 @@ main,
   opacity: 0.4;
 }
 
+.footer a,
+.worship__links-list a {
+  position: relative;
+}
+
+.footer a::after,
+.worship__links-list a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.55rem;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--duration-medium) var(--ease-out);
+  pointer-events: none;
+}
+
+.footer a:hover::after,
+.footer a:focus-visible::after,
+.worship__links-list a:hover::after,
+.worship__links-list a:focus-visible::after {
+  transform: scaleX(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .footer a::after,
+  .worship__links-list a::after {
+    transition: none;
+  }
+
   .btn:hover,
   .btn:active,
   .gallery__tile:hover,

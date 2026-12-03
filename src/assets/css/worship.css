@@ -44,11 +44,6 @@
   text-underline-offset: 4px;
 }
 
-.worship__links-list a:hover,
-.worship__links-list a:focus-visible {
-  text-decoration: underline;
-}
-
 .worship__links-list .icon {
   flex: none;
   width: 1.25rem;

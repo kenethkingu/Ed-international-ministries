@@ -66,11 +66,6 @@
   text-underline-offset: 4px;
 }
 
-.footer a:hover,
-.footer a:focus-visible {
-  text-decoration: underline;
-}
-
 .footer .icon {
   flex: none;
   width: 1.25rem;

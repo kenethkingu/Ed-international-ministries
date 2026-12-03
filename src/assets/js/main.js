@@ -4,6 +4,7 @@ import { renderFollow } from "./follow.js";
 import { renderFooter } from "./footer.js";
 import { renderGallery } from "./gallery.js";
 import { renderHeroPrimary } from "./hero-actions.js";
+import { initHeroIntro } from "./hero-intro.js";
 import { icon } from "./icons.js";
 import { dictionary, initialLanguage, saveLanguage } from "./lang.js";
 import { renderLocation } from "./location.js";
@@ -41,6 +42,8 @@ const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const MS_PER_SECOND = 1000;
 
 let current = initialLanguage();
+
+initHeroIntro();
 
 function fadeDuration() {
   const value = getComputedStyle(document.documentElement).getPropertyValue("--duration-fast");
