@@ -1,0 +1,6 @@
+.worship__stage {
+  --frame-width: clamp(15rem, min(22rem, var(--frame-max-height) * var(--video-ratio)), 22rem);
+  display: grid;
+  justify-items: center;
+  padding-block: 1rem;
+}

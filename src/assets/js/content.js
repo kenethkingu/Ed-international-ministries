@@ -33,9 +33,26 @@ export const site = {
     },
     width: 576,
     height: 1024,
+    durationSeconds: 68,
     captions: [],
     caption: { name: "", role: { en: "", sw: "" } },
     youtubeUrl: "https://youtube.com/shorts/xeN4KTmcri0",
+  },
+  worshipVideo: {
+    src: "/assets/video/worship.mp4",
+    poster: {
+      src: "/assets/img/worship-poster.webp",
+      width: 720,
+      height: 1280,
+      alt: {
+        en: "Worship leaders and the congregation praising together",
+        sw: "Waongoza ibada na waumini wakisifu pamoja",
+      },
+    },
+    width: 720,
+    height: 1280,
+    durationSeconds: 45,
+    captions: [],
   },
   visit: {
     schedule: [

@@ -105,9 +105,13 @@ landmark: { en: "Next to the market", sw: "Karibu na soko" },
   },
   ```
 
+- `durationSeconds` (for example `68`) shows the length as "1:08" in the corner of
+  the cover and in the spoken button label. Remove it to hide the badge.
 - Captions (optional): save a WebVTT file in `src/assets/video/` for each
   language and list it in `captions`. The one matching the page language is
-  switched on. Leave the list empty for no captions.
+  switched on. Leave the list empty for no captions. To get them from YouTube,
+  open YouTube Studio, go to Subtitles, download the file as `.vtt`, save it in
+  `src/assets/video/` and add it to `captions`.
 
   ```js
   captions: [
@@ -131,6 +135,28 @@ landmark: { en: "Next to the market", sw: "Karibu na soko" },
 - `/assets/video/*` is cached for a year, and so are the images. A replaced
   video or poster must always get a new file name, and the name must be updated
   in `src/index.html` or `content.js`, otherwise returning visitors keep the old one.
+
+## Praise and Worship video
+
+The "Praise & Worship" section sits after "Service times". It plays
+`src/assets/video/worship.mp4` with its cover picture
+`src/assets/img/worship-poster.webp`, both 720 x 1280 (vertical 9:16). The video
+is 45 seconds long and about 6.7 MB. It is only downloaded after a visitor taps play. An empty `src` hides the section.
+`captions` and `durationSeconds` work the same way as for the welcome video.
+
+```js
+worshipVideo: {
+  src: "/assets/video/worship.mp4",
+  poster: { src: "/assets/img/worship-poster.webp", width: 720, height: 1280, alt: { en: "...", sw: "..." } },
+  width: 720,
+  height: 1280,
+  durationSeconds: 45,
+  captions: [],
+},
+```
+
+Videos are cached for a year, so a replaced video or poster must get a new
+file name, and the new name must be written in `content.js`.
 
 ## Photos
 
@@ -174,6 +200,20 @@ newHere: [
   { q: { en: "What should I wear?", sw: "Nivae nini?" }, a: { en: "...", sw: "..." } },
 ],
 ```
+
+## Phone bottom bar
+
+On phones, the bar with "Directions" and "Call" appears only after the top of
+the page (the hero) has scrolled out of view, so it never repeats the hero
+button. It stays hidden without JavaScript.
+
+## Footer
+
+The footer is built from the same data as the rest of the page: `socials`,
+`visit.phones`, `visit.mapsUrl` and the featured day in `visit.schedule`. A
+group with no data disappears. The three social links are also written in
+`src/index.html` for visitors without JavaScript, so change them there too if a
+link ever changes.
 
 ## Hero buttons
 

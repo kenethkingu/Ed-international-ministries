@@ -12,7 +12,7 @@ export default {
     tagline2: "Kanisa Imara!",
     verse: "Yoshua 22:34",
     follow: "Tufuate",
-    logoAlt: "Nembo ya Ed International Ministries",
+    homeLabel: "Ed International Ministries, rudi juu",
     service: "Ibada ya {day} {time}",
   },
   about: {
@@ -34,6 +34,10 @@ export default {
   },
   time: {
     to: "hadi",
+    minute: "dakika",
+    minutes: "dakika",
+    second: "sekunde",
+    seconds: "sekunde",
     am: "asubuhi",
     pm: "jioni",
   },
@@ -41,12 +45,18 @@ export default {
     play: "Cheza video ya makaribisho",
     title: "Video ya makaribisho kutoka Ed International Ministries",
     watch: "Tazama kwenye YouTube",
+    withLength: "{play}, {length}",
   },
   visit: {
     title: "Ratiba za Ibada",
     callTitle: "Tupigie simu",
     coming: "Tuambie unakuja",
     prayer: "Tuma ombi la maombi",
+  },
+  worship: {
+    title: "Sifa na Kuabudu",
+    play: "Cheza video ya ibada",
+    videoLabel: "Video ya ibada kutoka Ed International Ministries",
   },
   newHere: {
     title: "Mgeni?",
@@ -71,6 +81,10 @@ export default {
     label: "Vitendo vya haraka",
     directions: "Maelekezo",
     call: "Piga simu",
+  },
+  footer: {
+    service: "{day}, {time}",
+    allTimes: "Tazama ratiba zote za ibada",
   },
   share: {
     text: "Ed International Ministries - Familia Imara, Kanisa Imara!",

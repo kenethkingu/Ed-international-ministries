@@ -27,13 +27,16 @@
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/sections.css">
+  <link rel="stylesheet" href="/assets/css/video-frame.css">
   <link rel="stylesheet" href="/assets/css/welcome.css">
   <link rel="stylesheet" href="/assets/css/schedule.css">
+  <link rel="stylesheet" href="/assets/css/worship.css">
   <link rel="stylesheet" href="/assets/css/new-here.css">
   <link rel="stylesheet" href="/assets/css/location.css">
   <link rel="stylesheet" href="/assets/css/gallery.css">
   <link rel="stylesheet" href="/assets/css/lightbox.css">
   <link rel="stylesheet" href="/assets/css/action-bar.css">
+  <link rel="stylesheet" href="/assets/css/footer.css">
   <link rel="stylesheet" href="/assets/css/motion.css">
   <!--JSON_LD-->
 </head>
@@ -41,9 +44,14 @@
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
   <header class="topbar">
-    <div class="lang" role="group" aria-label="Language" data-i18n-label="languageLabel">
-      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
-      <button type="button" data-lang="sw" lang="sw" aria-label="Kiswahili" aria-pressed="false">SW</button>
+    <div class="container topbar__inner">
+      <a class="brand" href="#main" aria-label="Ed International Ministries, back to top" data-i18n-label="hero.homeLabel">
+        <img class="brand__logo" src="/assets/img/logo.webp" width="560" height="560" alt="" fetchpriority="high">
+      </a>
+      <div class="lang" role="group" aria-label="Language" data-i18n-label="languageLabel">
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" data-lang="sw" lang="sw" aria-label="Kiswahili" aria-pressed="false">SW</button>
+      </div>
     </div>
   </header>
 
@@ -51,7 +59,6 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__inner">
         <div class="hero__content">
-          <img class="hero__logo" src="/assets/img/logo.webp" width="560" height="560" alt="Ed International Ministries logo" data-i18n-alt="hero.logoAlt" fetchpriority="high">
           <p class="eyebrow" data-i18n="hero.eyebrow">Welcome</p>
           <h1 class="hero__title" id="hero-title">Ed International Ministries</h1>
           <span class="rule" aria-hidden="true"></span>
@@ -60,8 +67,10 @@
             <span class="accent" data-i18n="hero.tagline2">A Strong Church!</span>
           </p>
           <p class="hero__verse" data-i18n="hero.verse">Joshua 22:34</p>
-          <p class="hero__location">Boko, Dar es Salaam, Tanzania</p>
-          <a class="hero__service" href="#visit" data-service-line hidden></a>
+          <div class="hero__info">
+            <p class="hero__location">Boko, Dar es Salaam, Tanzania</p>
+            <a class="hero__service" href="#visit" data-service-badge hidden><span data-service-line></span></a>
+          </div>
           <div class="hero__actions">
             <a class="btn btn--primary" target="_blank" rel="noopener noreferrer" data-hero-primary data-i18n="location.directions" hidden>Get directions</a>
             <a class="btn btn--outline" href="#follow" data-i18n="hero.follow">Follow us</a>
@@ -69,7 +78,7 @@
           <a class="hero__newhere" href="#new-here" data-new-here-link data-i18n="newHere.start" hidden>New here? Start here</a>
         </div>
         <div class="welcome" id="welcome">
-          <div class="video-frame video-frame--welcome" data-welcome-frame><!--WELCOME_POSTER--></div>
+          <div class="video-frame video-frame--vertical" data-welcome-frame><!--WELCOME_POSTER--></div>
           <p class="welcome__leader" data-welcome-leader hidden>
             <strong class="welcome__leader-name"></strong>
             <span class="welcome__leader-role" hidden></span>
@@ -98,6 +107,18 @@
       </div>
     </section>
 
+    <section class="section worship" id="worship" aria-labelledby="worship-title" data-tone="dark" data-reveal>
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="worship-title" data-i18n="worship.title">Praise &amp; Worship</h2>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <div class="worship__stage">
+          <div class="video-frame video-frame--vertical" data-worship-frame><!--WORSHIP_POSTER--></div>
+        </div>
+      </div>
+    </section>
+
     <section class="section new-here" id="new-here" aria-labelledby="new-here-title" data-tone="light" data-reveal hidden>
       <div class="container">
         <div class="section-head">
@@ -108,7 +129,7 @@
       </div>
     </section>
 
-    <section class="section location" id="location" aria-labelledby="location-title" data-tone="paper" data-reveal>
+    <section class="section location" id="location" aria-labelledby="location-title" data-tone="mid" data-reveal>
       <div class="container">
         <div class="section-head">
           <h2 class="section-title" id="location-title" data-i18n="location.title">Our Location</h2>
@@ -169,10 +190,40 @@
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <p class="footer__name">Ed International Ministries</p>
-      <p>Boko, Dar es Salaam, Tanzania</p>
-      <ul class="footer__links" id="footer-links"></ul>
+    <div class="container footer__grid">
+      <div class="footer__group">
+        <p class="footer__name">Ed International Ministries</p>
+        <p class="footer__tagline"><span data-i18n="hero.tagline1">A Strong Family,</span> <span data-i18n="hero.tagline2">A Strong Church!</span></p>
+        <p>Boko, Dar es Salaam, Tanzania</p>
+        <ul class="footer__list" data-footer-church-links>
+          <li data-footer-directions hidden><a target="_blank" rel="noopener noreferrer" data-i18n="location.directions">Get directions</a></li>
+        </ul>
+      </div>
+      <div class="footer__group" data-footer-visit hidden>
+        <h2 class="eyebrow" data-i18n="visit.title">Service times</h2>
+        <p class="footer__service" data-footer-service hidden></p>
+        <ul class="footer__list">
+          <li><a href="#visit" data-i18n="footer.allTimes">See all service times</a></li>
+        </ul>
+      </div>
+      <div class="footer__group">
+        <div class="footer__block" data-footer-social>
+          <h2 class="eyebrow" data-i18n="follow.title">Follow us</h2>
+          <ul class="footer__list" data-footer-social-list>
+            <li><a href="https://www.instagram.com/edintministries/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/@ed.international2" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+            <li><a href="https://www.youtube.com/@EdInternationalMinistries" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          </ul>
+        </div>
+        <div class="footer__block" data-footer-call hidden>
+          <h2 class="eyebrow" data-i18n="visit.callTitle">Call us</h2>
+          <ul class="footer__list" data-footer-call-list></ul>
+        </div>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>&copy; <span data-footer-year>2026</span> Ed International Ministries</p>
+      <p data-i18n="hero.verse">Joshua 22:34</p>
     </div>
   </footer>
 

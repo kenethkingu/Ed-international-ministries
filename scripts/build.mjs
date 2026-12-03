@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import en from "../src/assets/js/i18n/en.js";
 import { site } from "../src/assets/js/content.js";
-import { jsonLd, noscriptFallback, welcomePoster } from "./html-fragments.mjs";
+import { jsonLd, noscriptFallback, videoPoster } from "./html-fragments.mjs";
 import { writeQrFiles } from "./qr.mjs";
 import { resolveSiteUrl } from "./site-url.mjs";
 import { safeHttpsUrl } from "../src/assets/js/safe-url.js";
@@ -19,7 +19,8 @@ function fill(text) {
     .replaceAll("%SITE_URL%", origin)
     .replace("<!--JSON_LD-->", jsonLd(site, origin, en.meta.description))
     .replace("<!--NOSCRIPT_FALLBACK-->", noscriptFallback(site, en))
-    .replace("<!--WELCOME_POSTER-->", welcomePoster(site.welcomeVideo))
+    .replace("<!--WELCOME_POSTER-->", videoPoster(site.welcomeVideo))
+    .replace("<!--WORSHIP_POSTER-->", videoPoster(site.worshipVideo, "lazy"))
     .replaceAll("%WELCOME_URL%", safeHttpsUrl(site.welcomeVideo?.youtubeUrl) ?? "");
 }
 

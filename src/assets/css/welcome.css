@@ -9,121 +9,35 @@
 .hero__service {
   display: inline-flex;
   align-items: center;
+  gap: 0.5rem;
   min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid rgba(224, 165, 38, 0.6);
+  border-radius: var(--radius-pill);
+  background: rgba(224, 165, 38, 0.12);
   color: var(--gold-light);
   font-weight: 600;
-  text-underline-offset: 4px;
+  text-decoration: none;
+}
+
+.hero__service .icon {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
 .welcome {
-  --frame-width: 20rem;
-  --play-size: 5rem;
+  --frame-width: clamp(
+    15rem,
+    min(clamp(18rem, 22vw, 22rem), var(--frame-max-height) * var(--video-ratio)),
+    22rem
+  );
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.75rem;
   width: 100%;
   animation: rise 0.9s ease 0.15s both;
-}
-
-.video-frame--welcome {
-  --frame-ratio: auto;
-}
-
-.welcome__facade {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: linear-gradient(180deg, var(--teal-700) 0%, var(--teal-800) 55%, var(--teal-900) 100%);
-  color: var(--white);
-  font: 600 1rem/1.3 var(--font-sans);
-  cursor: pointer;
-}
-
-.welcome__facade:focus-visible {
-  outline-offset: -8px;
-}
-
-.welcome__facade--plain {
-  aspect-ratio: 9 / 16;
-}
-
-.welcome__poster {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.welcome__shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, rgba(6, 48, 63, 0.9) 0%, rgba(6, 48, 63, 0) 55%);
-}
-
-.welcome__play {
-  position: absolute;
-  inset: 68% auto auto 50%;
-  width: var(--play-size);
-  height: var(--play-size);
-  margin: calc(var(--play-size) / -2) 0 0 calc(var(--play-size) / -2);
-  border: 3px solid var(--white);
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
-  transition: transform 0.15s ease, background-color 0.15s ease;
-}
-
-.welcome__facade--plain .welcome__play {
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4), 0 0 0 14px rgba(224, 165, 38, 0.18);
-}
-
-.welcome__play::before {
-  content: "";
-  position: absolute;
-  inset: 1.4rem 1.15rem 1.4rem 1.65rem;
-  background: var(--teal-800);
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
-}
-
-.welcome__play::after {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border: 3px solid var(--gold-light);
-  border-radius: 50%;
-  animation: pulse 2.4s ease-out infinite;
-}
-
-@keyframes pulse {
-  from {
-    opacity: 0.8;
-    transform: scale(1);
-  }
-
-  to {
-    opacity: 0;
-    transform: scale(1.7);
-  }
-}
-
-.welcome__facade:hover .welcome__play {
-  background: var(--gold-hover);
-  transform: scale(1.06);
-}
-
-.welcome__caption {
-  position: absolute;
-  bottom: 1rem;
-  left: 50%;
-  width: max-content;
-  max-width: calc(100% - 2rem);
-  padding: 0.6rem 1.15rem;
-  border-radius: var(--radius-pill);
-  background: rgba(6, 48, 63, 0.9);
-  text-align: center;
-  transform: translateX(-50%);
 }
 
 .welcome__leader {
@@ -155,18 +69,11 @@
   fill: currentColor;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .welcome__play::after {
-    display: none;
-  }
-}
-
 @media (min-width: 48rem) {
   .hero__inner {
     flex-direction: row;
     justify-content: center;
-    gap: 2.5rem;
-    padding-inline: 1.75rem;
+    gap: 3.5rem;
   }
 
   .hero__content {
@@ -175,21 +82,8 @@
   }
 
   .welcome {
-    flex: 0 0 clamp(16rem, 36%, 20rem);
+    flex: 0 0 var(--frame-width);
     width: auto;
-  }
-
-  .hero__inner:has(.welcome:not([hidden])) .hero__content {
-    text-align: left;
-  }
-
-  .hero__inner:has(.welcome:not([hidden])) .hero__logo,
-  .hero__inner:has(.welcome:not([hidden])) .rule {
-    margin-inline: 0;
-  }
-
-  .hero__inner:has(.welcome:not([hidden])) .hero__actions {
-    justify-content: flex-start;
   }
 
   .hero__inner:has(.welcome:not([hidden])) .hero__title {

@@ -1,13 +1,23 @@
-const TONES = ["dark", "light"];
-const LAST_DARK_REPLACEMENT = "paper";
+const DARK = "dark";
+const LIGHT = "light";
+const MID = "mid";
+const TONE_ABOVE = LIGHT;
+const TONE_BELOW = DARK;
+
+function candidates(index) {
+  const preferred = index % 2 === 0 ? DARK : LIGHT;
+  return [preferred, MID, ...[DARK, LIGHT].filter((tone) => tone !== preferred)];
+}
+
+function pick(index, previous, isLast) {
+  return candidates(index).find((tone) => tone !== previous && !(isLast && tone === TONE_BELOW));
+}
 
 export function applyTones(sections) {
   const visible = sections.filter((section) => !section.hidden);
+  let previous = TONE_ABOVE;
   visible.forEach((section, index) => {
-    section.dataset.tone = TONES[index % TONES.length];
+    previous = pick(index, previous, index === visible.length - 1);
+    section.dataset.tone = previous;
   });
-  const last = visible.at(-1);
-  if (last?.dataset.tone === "dark") {
-    last.dataset.tone = LAST_DARK_REPLACEMENT;
-  }
 }

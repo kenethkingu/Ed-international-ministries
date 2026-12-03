@@ -23,6 +23,12 @@
   --space-6: 6rem;
   --maxw: 68rem;
 
+  --space-hero-rule-above: 1rem;
+  --space-hero-rule-below: 1.25rem;
+  --space-hero-info-above: 1.5rem;
+  --space-hero-info-gap: 0.75rem;
+  --space-hero-actions-above: 1.75rem;
+
   --duration-fast: 0.15s;
   --duration-hero: 0.35s;
   --duration-medium: 0.5s;

@@ -12,7 +12,7 @@ export default {
     tagline2: "A Strong Church!",
     verse: "Joshua 22:34",
     follow: "Follow us",
-    logoAlt: "Ed International Ministries logo",
+    homeLabel: "Ed International Ministries, back to top",
     service: "{day} service {time}",
   },
   about: {
@@ -34,6 +34,10 @@ export default {
   },
   time: {
     to: "to",
+    minute: "minute",
+    minutes: "minutes",
+    second: "second",
+    seconds: "seconds",
     am: "AM",
     pm: "PM",
   },
@@ -41,12 +45,18 @@ export default {
     play: "Play welcome video",
     title: "Welcome video from Ed International Ministries",
     watch: "Watch on YouTube",
+    withLength: "{play}, {length}",
   },
   visit: {
     title: "Service times",
     callTitle: "Call us",
     coming: "Tell us you are coming",
     prayer: "Send a prayer request",
+  },
+  worship: {
+    title: "Praise & Worship",
+    play: "Play worship video",
+    videoLabel: "Worship video from Ed International Ministries",
   },
   newHere: {
     title: "New here?",
@@ -71,6 +81,10 @@ export default {
     label: "Quick actions",
     directions: "Directions",
     call: "Call",
+  },
+  footer: {
+    service: "{day}, {time}",
+    allTimes: "See all service times",
   },
   share: {
     text: "Ed International Ministries - A Strong Family, A Strong Church!",
