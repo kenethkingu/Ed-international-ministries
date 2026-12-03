@@ -82,7 +82,7 @@ landmark: { en: "Next to the market", sw: "Karibu na soko" },
 
 ## Videos and poster
 
-- Welcome video: `src/assets/video/welcome.mp4` with its cover picture
+- Welcome video: `src/assets/video/welcome-v2.mp4` with its cover picture
   `src/assets/img/welcome-poster.webp`, both 576 x 1024 (vertical 9:16). The
   video is only downloaded after a visitor taps play. Settings are in
   `welcomeVideo` in `content.js`. An empty `src` removes the whole video block.
@@ -96,7 +96,7 @@ landmark: { en: "Next to the market", sw: "Karibu na soko" },
 
   ```js
   welcomeVideo: {
-    src: "/assets/video/welcome.mp4",
+    src: "/assets/video/welcome-v2.mp4",
     poster: { src: "/assets/img/welcome-poster.webp", width: 576, height: 1024, alt: { en: "...", sw: "..." } },
     width: 576,
     height: 1024,
@@ -105,7 +105,7 @@ landmark: { en: "Next to the market", sw: "Karibu na soko" },
   },
   ```
 
-- `durationSeconds` (for example `68`) shows the length as "1:08" in the corner of
+- `durationSeconds` (for example `56`) shows the length as "0:56" in the corner of
   the cover and in the spoken button label. Remove it to hide the badge.
 - Captions (optional): save a WebVTT file in `src/assets/video/` for each
   language and list it in `captions`. The one matching the page language is
@@ -139,18 +139,19 @@ landmark: { en: "Next to the market", sw: "Karibu na soko" },
 ## Praise and Worship video
 
 The "Praise & Worship" section sits after "Service times". It plays
-`src/assets/video/worship.mp4` with its cover picture
+`src/assets/video/worship-reel.mp4` with its cover picture
 `src/assets/img/worship-poster.webp`, both 720 x 1280 (vertical 9:16). The video
-is 45 seconds long and about 6.7 MB. It is only downloaded after a visitor taps play. An empty `src` hides the section.
+is 32 seconds long and about 4.8 MB. It is only downloaded after a visitor
+taps play. An empty `src` hides the section.
 `captions` and `durationSeconds` work the same way as for the welcome video.
 
 ```js
 worshipVideo: {
-  src: "/assets/video/worship.mp4",
+  src: "/assets/video/worship-reel.mp4",
   poster: { src: "/assets/img/worship-poster.webp", width: 720, height: 1280, alt: { en: "...", sw: "..." } },
   width: 720,
   height: 1280,
-  durationSeconds: 45,
+  durationSeconds: 32,
   captions: [],
 },
 ```

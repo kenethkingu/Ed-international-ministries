@@ -21,7 +21,7 @@ export const site = {
     },
   ],
   welcomeVideo: {
-    src: "/assets/video/welcome.mp4",
+    src: "/assets/video/welcome-v2.mp4",
     poster: {
       src: "/assets/img/welcome-poster.webp",
       width: 576,
@@ -33,13 +33,13 @@ export const site = {
     },
     width: 576,
     height: 1024,
-    durationSeconds: 68,
+    durationSeconds: 56,
     captions: [],
     caption: { name: "", role: { en: "", sw: "" } },
     youtubeUrl: "https://youtube.com/shorts/xeN4KTmcri0",
   },
   worshipVideo: {
-    src: "/assets/video/worship.mp4",
+    src: "/assets/video/worship-reel.mp4",
     poster: {
       src: "/assets/img/worship-poster.webp",
       width: 720,
@@ -51,7 +51,7 @@ export const site = {
     },
     width: 720,
     height: 1280,
-    durationSeconds: 45,
+    durationSeconds: 32,
     captions: [],
   },
   visit: {
