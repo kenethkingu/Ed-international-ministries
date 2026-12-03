@@ -6,6 +6,7 @@ export default {
   },
   skip: "Ruka hadi maudhui",
   languageLabel: "Lugha",
+  backToTop: "Rudi juu",
   hero: {
     eyebrow: "Karibu",
     tagline1: "Familia Imara,",

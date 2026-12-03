@@ -7,49 +7,6 @@
   --intro-rule-duration: 0.5s;
 }
 
-.sticky-header {
-  --anchor-offset: 5rem;
-  scroll-padding-top: var(--anchor-offset);
-}
-
-.sticky-header .topbar {
-  position: fixed;
-  transition: background-color var(--duration-medium) var(--ease-out);
-}
-
-.topbar.is-stuck {
-  padding-block: 0.5rem;
-  background: rgba(6, 48, 63, 0.96);
-}
-
-@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  .topbar.is-stuck {
-    background: rgba(6, 48, 63, 0.8);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-  }
-}
-
-.topbar.is-stuck .brand__logo {
-  width: 2.75rem;
-  height: 2.75rem;
-}
-
-.topbar__name {
-  flex: 1;
-  min-width: 0;
-  margin-inline: 1rem;
-  color: var(--white);
-  font: 700 1rem/1.2 var(--font-serif);
-  opacity: 0;
-  transition: opacity var(--duration-medium) var(--ease-out);
-  pointer-events: none;
-}
-
-.topbar.is-stuck .topbar__name {
-  opacity: 1;
-}
-
 @keyframes intro-rule {
   from {
     transform: scaleX(0);

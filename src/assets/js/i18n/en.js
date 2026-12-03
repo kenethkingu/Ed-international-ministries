@@ -5,6 +5,7 @@ export default {
       "Is a lively Pentecostal church where you can experience powerful, meaningful worship and the preaching and teaching of the truth of the Word of God!",
   },
   skip: "Skip to content",
+  backToTop: "Back to top",
   languageLabel: "Language",
   hero: {
     eyebrow: "Welcome",

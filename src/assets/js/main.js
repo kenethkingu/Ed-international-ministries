@@ -1,4 +1,5 @@
 import { renderActionBar } from "./action-bar.js";
+import { initBackToTop } from "./back-to-top.js";
 import { site } from "./content.js";
 import { renderFollow } from "./follow.js";
 import { renderFooter } from "./footer.js";
@@ -112,5 +113,6 @@ bindShare(document.querySelectorAll("[data-share]"), () => ({
 }));
 
 renderActionBar(actionBar);
+initBackToTop(document.querySelector("[data-back-to-top]"));
 setLanguage(current);
 observeReveal(document.querySelectorAll("[data-reveal]"));
