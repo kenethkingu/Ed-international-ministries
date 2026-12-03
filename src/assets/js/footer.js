@@ -5,7 +5,7 @@ import { hasIcon, icon } from "./icons.js";
 import { translate } from "./lang.js";
 import { localized } from "./localized.js";
 import { safeHttpsUrl } from "./safe-url.js";
-import { featuredDay, localizedTime } from "./schedule.js";
+import { localizedTime } from "./schedule.js";
 
 function socialItem(social) {
   const icons = hasIcon(social.id) ? [icon(social.id)] : [];
@@ -32,26 +32,41 @@ function renderPhones(footer) {
   footer.querySelector("[data-footer-call-list]").replaceChildren(...items);
 }
 
+function ensureIcon(link, name, atEnd) {
+  if (!link.querySelector(".icon")) {
+    link[atEnd ? "append" : "prepend"](icon(name));
+  }
+}
+
 function renderDirections(footer) {
   const maps = safeHttpsUrl(site.visit.mapsUrl);
   const item = footer.querySelector("[data-footer-directions]");
   item.hidden = !maps;
   if (maps) {
-    item.querySelector("a").href = maps;
+    const link = item.querySelector("a");
+    link.href = maps;
+    ensureIcon(link, "pin", false);
   }
+}
+
+function timeEntries() {
+  return site.visit.schedule.flatMap((day) =>
+    (day.main ? [day.main] : (day.slots ?? [])).map((entry) => ({ day: day.day, time: entry.time })),
+  );
 }
 
 function renderVisit(footer, dict, lang) {
   footer.querySelector("[data-footer-visit]").hidden = site.visit.schedule.length === 0;
-  const day = featuredDay();
-  const line = footer.querySelector("[data-footer-service]");
-  line.hidden = !day;
-  if (day) {
-    line.textContent = translate(dict, "footer.service", {
-      day: localized(day.day, lang),
-      time: localizedTime(day.main.time, dict),
-    });
-  }
+  const items = timeEntries().map((entry) =>
+    el("li", {
+      text: translate(dict, "footer.service", {
+        day: localized(entry.day, lang),
+        time: localizedTime(entry.time, dict),
+      }),
+    }),
+  );
+  footer.querySelector("[data-footer-times]").replaceChildren(...items);
+  ensureIcon(footer.querySelector("[data-footer-all-times]"), "arrow", true);
 }
 
 export function renderFooter(footer, dict, lang) {

@@ -212,7 +212,8 @@ button. It stays hidden without JavaScript.
 
 The footer is built from the same data as the rest of the page: `socials`,
 `visit.phones`, `visit.mapsUrl` and the featured day in `visit.schedule`. A
-group with no data disappears. The three social links are also written in
+group with no data disappears. The hero and the footer show the Bible verse only when
+`verse.text` has text in `content.js`, in both languages. The three social links are also written in
 `src/index.html` for visitors without JavaScript, so change them there too if a
 link ever changes.
 

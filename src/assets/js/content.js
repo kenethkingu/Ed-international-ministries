@@ -111,6 +111,7 @@ export const site = {
     comingMessage: { en: "", sw: "" },
     prayerMessage: { en: "", sw: "" },
   },
+  verse: { text: { en: "", sw: "" } },
   newHere: [],
   photos: [
     {

@@ -21,8 +21,8 @@
 }
 
 .brand__logo {
-  width: 3.25rem;
-  height: 3.25rem;
+  width: 3.5rem;
+  height: 3.5rem;
   border-radius: 50%;
   box-shadow:
     0 0 0 2px var(--teal-800),
@@ -36,7 +36,7 @@
   place-items: center;
   min-height: 100vh;
   min-height: 100svh;
-  padding: 5.5rem 1rem 1.5rem;
+  padding: var(--space-hero-pad-y) 1rem;
   overflow: hidden;
   text-align: left;
   color: var(--white);
@@ -115,27 +115,28 @@
 .hero__verse {
   margin-top: 0.5rem;
   color: var(--mist);
-  letter-spacing: 0.12em;
+  font-style: italic;
 }
 
 .hero__info {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-hero-info-gap);
   margin-top: var(--space-hero-info-above);
 }
 
 .hero__location {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: var(--mist);
 }
 
-@media (min-width: 40rem) {
-  .hero__info {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: 1.5rem;
+@media (min-width: 48rem) {
+  .brand__logo {
+    width: 4.5rem;
+    height: 4.5rem;
   }
 }
 

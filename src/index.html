@@ -66,7 +66,7 @@
             <span data-i18n="hero.tagline1">A Strong Family,</span>
             <span class="accent" data-i18n="hero.tagline2">A Strong Church!</span>
           </p>
-          <p class="hero__verse" data-i18n="hero.verse">Joshua 22:34</p>
+          <p class="hero__verse" data-verse hidden></p>
           <div class="hero__info">
             <p class="hero__location">Boko, Dar es Salaam, Tanzania</p>
             <a class="hero__service" href="#visit" data-service-badge hidden><span data-service-line></span></a>
@@ -192,19 +192,23 @@
   <footer class="footer">
     <div class="container footer__grid">
       <div class="footer__group">
-        <p class="footer__name">Ed International Ministries</p>
-        <p class="footer__tagline"><span data-i18n="hero.tagline1">A Strong Family,</span> <span data-i18n="hero.tagline2">A Strong Church!</span></p>
-        <p>Boko, Dar es Salaam, Tanzania</p>
-        <ul class="footer__list" data-footer-church-links>
-          <li data-footer-directions hidden><a target="_blank" rel="noopener noreferrer" data-i18n="location.directions">Get directions</a></li>
-        </ul>
+        <div class="footer__block">
+          <p class="footer__name">Ed International Ministries</p>
+          <p class="footer__tagline"><span data-i18n="hero.tagline1">A Strong Family,</span> <span data-i18n="hero.tagline2">A Strong Church!</span></p>
+          <p class="footer__address">Boko, Dar es Salaam, Tanzania</p>
+          <ul class="footer__list" data-footer-church-links>
+            <li data-footer-directions hidden><a target="_blank" rel="noopener noreferrer"><span data-i18n="location.directions">Get directions</span></a></li>
+          </ul>
+        </div>
       </div>
       <div class="footer__group" data-footer-visit hidden>
-        <h2 class="eyebrow" data-i18n="visit.title">Service times</h2>
-        <p class="footer__service" data-footer-service hidden></p>
-        <ul class="footer__list">
-          <li><a href="#visit" data-i18n="footer.allTimes">See all service times</a></li>
-        </ul>
+        <div class="footer__block">
+          <h2 class="eyebrow" data-i18n="visit.title">Service times</h2>
+          <ul class="footer__times" data-footer-times></ul>
+          <ul class="footer__list">
+            <li><a href="#visit" data-footer-all-times><span data-i18n="footer.allTimes">See all service times</span></a></li>
+          </ul>
+        </div>
       </div>
       <div class="footer__group">
         <div class="footer__block" data-footer-social>
@@ -222,8 +226,8 @@
       </div>
     </div>
     <div class="container footer__bottom">
-      <p>&copy; <span data-footer-year>2026</span> Ed International Ministries</p>
-      <p data-i18n="hero.verse">Joshua 22:34</p>
+      <p class="footer__copy">&copy; <span data-footer-year>2026</span> Ed International Ministries</p>
+      <p class="footer__verse" data-verse hidden></p>
     </div>
   </footer>
 

@@ -13,6 +13,7 @@ import { renderServiceLine } from "./service-line.js";
 import { bindShare } from "./share.js";
 import { applyTones } from "./tones.js";
 import { applyDictionary } from "./translate-dom.js";
+import { renderVerse } from "./verse.js";
 import { renderVisit } from "./visit.js";
 import { renderWelcome } from "./welcome-video.js";
 import { renderWorship } from "./worship.js";
@@ -26,6 +27,7 @@ const gallerySection = document.querySelector("#gallery");
 const welcome = document.querySelector("#welcome");
 const heroPrimary = document.querySelector("[data-hero-primary]");
 const newHereLinks = document.querySelectorAll("[data-new-here-link]");
+const verses = document.querySelectorAll("[data-verse]");
 const serviceLine = document.querySelector("[data-service-line]");
 const serviceBadge = document.querySelector("[data-service-badge]");
 const actionBar = document.querySelector("[data-action-bar]");
@@ -75,6 +77,9 @@ function setLanguage(code) {
   applyDictionary(document, dict);
   renderWelcome(welcome, dict);
   renderHeroPrimary(heroPrimary, dict);
+  for (const verse of verses) {
+    renderVerse(verse, dict, code);
+  }
   renderServiceLine(serviceLine, dict, code);
   syncServiceBadge();
   renderFollow(followList, dict);
