@@ -13,6 +13,7 @@
   margin-bottom: 0.5rem;
   color: var(--mist);
   font-size: 1.15rem;
+  line-height: 1.5;
 }
 
 .slot-list {
@@ -27,6 +28,8 @@
 .slot-list__item {
   display: flex;
   flex-direction: column;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 .slot-list__time {

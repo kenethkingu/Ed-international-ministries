@@ -50,6 +50,7 @@ export default {
   visit: {
     title: "Ratiba za Ibada",
     callTitle: "Tupigie simu",
+    callNumber: "Piga simu {number}",
     coming: "Tuambie unakuja",
     prayer: "Tuma ombi la maombi",
   },
@@ -58,6 +59,7 @@ export default {
     play: "Cheza video ya ibada",
     playWithDuration: "Cheza video ya ibada, {duration}",
     videoLabel: "Video ya ibada kutoka Ed International Ministries",
+    more: "Video za ibada zaidi",
   },
   newHere: {
     title: "Mgeni?",

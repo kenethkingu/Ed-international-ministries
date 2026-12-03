@@ -10,7 +10,12 @@ export function renderCall(dict) {
   }
   const items = phones.map((number) =>
     el("li", {}, [
-      el("a", { className: "btn btn--outline", href: telHref(number), text: formatPhone(number) }),
+      el("a", {
+        className: "btn btn--outline",
+        href: telHref(number),
+        "aria-label": translate(dict, "visit.callNumber", { number: formatPhone(number) }),
+        text: formatPhone(number),
+      }),
     ]),
   );
   return el("div", { className: "call" }, [

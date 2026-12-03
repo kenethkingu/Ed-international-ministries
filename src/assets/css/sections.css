@@ -2,7 +2,7 @@
   position: absolute;
   inset: 0 0 auto 0;
   z-index: 5;
-  padding: 1rem 0;
+  padding: 1.25rem 0 1rem;
 }
 
 .topbar__inner {
@@ -137,6 +137,10 @@
   .brand__logo {
     width: 4.5rem;
     height: 4.5rem;
+  }
+
+  .hero {
+    padding-top: var(--space-hero-pad-top-wide);
   }
 }
 

@@ -1,24 +1,15 @@
 import { phoneFooterItems } from "./contact.js";
 import { site } from "./content.js";
 import { el } from "./dom.js";
-import { hasIcon, icon } from "./icons.js";
+import { icon } from "./icons.js";
 import { translate } from "./lang.js";
 import { localized } from "./localized.js";
 import { safeHttpsUrl } from "./safe-url.js";
 import { localizedTime } from "./schedule.js";
-
-function socialItem(social) {
-  const icons = hasIcon(social.id) ? [icon(social.id)] : [];
-  const link = el(
-    "a",
-    { href: social.url, target: "_blank", rel: "noopener noreferrer" },
-    [...icons, social.name],
-  );
-  return el("li", {}, [link]);
-}
+import { socialItem, validSocials } from "./social-links.js";
 
 function renderSocial(footer) {
-  const socials = site.socials.filter((social) => safeHttpsUrl(social.url));
+  const socials = validSocials();
   footer.querySelector("[data-footer-social]").hidden = socials.length === 0;
   footer.querySelector("[data-footer-social-list]").replaceChildren(...socials.map(socialItem));
 }

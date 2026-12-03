@@ -50,6 +50,7 @@ export default {
   visit: {
     title: "Service times",
     callTitle: "Call us",
+    callNumber: "Call {number}",
     coming: "Tell us you are coming",
     prayer: "Send a prayer request",
   },
@@ -58,6 +59,7 @@ export default {
     play: "Play worship video",
     playWithDuration: "Play worship video, {duration}",
     videoLabel: "Worship video from Ed International Ministries",
+    more: "More worship videos",
   },
   newHere: {
     title: "New here?",

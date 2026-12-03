@@ -28,7 +28,7 @@
 
 @media (min-width: 48rem) {
   .location__layout {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto auto;
     gap: 3.5rem;
     justify-content: center;
     align-items: center;
@@ -41,5 +41,11 @@
 
   .video-frame--location {
     margin-inline: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .location__address {
+    white-space: nowrap;
   }
 }
