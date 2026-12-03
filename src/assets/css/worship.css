@@ -1,3 +1,7 @@
+.worship {
+  padding-bottom: var(--space-4);
+}
+
 .worship__stage {
   --play-top: 60%;
   --frame-width: clamp(15rem, min(22rem, var(--frame-max-height) * var(--video-ratio)), 22rem);
@@ -22,7 +26,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.25rem 1.5rem;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -33,6 +37,7 @@
   align-items: center;
   gap: 0.5rem;
   min-height: 2.75rem;
+  padding: 0 0.5rem;
   color: var(--heading);
   font-weight: 600;
   text-decoration: none;
@@ -51,6 +56,10 @@
 }
 
 @media (min-width: 48rem) {
+  .worship {
+    padding-bottom: var(--space-6);
+  }
+
   .worship__stage {
     --frame-width: clamp(15rem, min(25rem, var(--frame-max-height) * var(--video-ratio)), 25rem);
   }

@@ -8,10 +8,9 @@ const COVER_CONFIG = {
   title: "worship.videoLabel",
   lazy: true,
 };
-const LINK_SOCIALS = ["instagram", "youtube"];
 
 function renderLinks(section) {
-  const socials = validSocials(LINK_SOCIALS);
+  const socials = validSocials();
   section.querySelector("[data-worship-links]").hidden = socials.length === 0;
   section.querySelector("[data-worship-links-list]").replaceChildren(...socials.map(socialItem));
 }
