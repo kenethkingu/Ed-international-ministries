@@ -2,6 +2,7 @@
   --video-ratio: 0.5625;
   --frame-max-height: 80svh;
   --play-size: 5rem;
+  --play-top: 50%;
 }
 
 .video-frame--vertical {
@@ -42,7 +43,7 @@
 
 .cover__play {
   position: absolute;
-  inset: 68% auto auto 50%;
+  inset: var(--play-top) auto auto 50%;
   width: var(--play-size);
   height: var(--play-size);
   margin: calc(var(--play-size) / -2) 0 0 calc(var(--play-size) / -2);
@@ -101,19 +102,6 @@
   color: var(--white);
   font: 600 0.875rem/1.4 var(--font-sans);
   font-variant-numeric: tabular-nums;
-}
-
-.cover__label {
-  position: absolute;
-  bottom: 1rem;
-  left: 50%;
-  width: max-content;
-  max-width: calc(100% - 2rem);
-  padding: 0.6rem 1.15rem;
-  border-radius: var(--radius-pill);
-  background: rgba(6, 48, 63, 0.9);
-  text-align: center;
-  transform: translateX(-50%);
 }
 
 @media (prefers-reduced-motion: reduce) {

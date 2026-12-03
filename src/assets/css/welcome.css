@@ -27,6 +27,7 @@
 }
 
 .welcome {
+  --play-top: 62%;
   --frame-width: clamp(
     15rem,
     min(clamp(18rem, 22vw, 22rem), var(--frame-max-height) * var(--video-ratio)),

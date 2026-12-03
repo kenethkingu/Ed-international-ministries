@@ -45,7 +45,7 @@ export default {
     play: "Cheza video ya makaribisho",
     title: "Video ya makaribisho kutoka Ed International Ministries",
     watch: "Tazama kwenye YouTube",
-    withLength: "{play}, {length}",
+    playWithDuration: "Cheza video ya makaribisho, {duration}",
   },
   visit: {
     title: "Ratiba za Ibada",
@@ -56,6 +56,7 @@ export default {
   worship: {
     title: "Sifa na Kuabudu",
     play: "Cheza video ya ibada",
+    playWithDuration: "Cheza video ya ibada, {duration}",
     videoLabel: "Video ya ibada kutoka Ed International Ministries",
   },
   newHere: {

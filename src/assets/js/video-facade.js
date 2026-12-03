@@ -27,8 +27,10 @@ function spokenLength(total, dict) {
 }
 
 function playLabel(dict, config, total) {
-  const play = translate(dict, config.play);
-  return total ? translate(dict, "welcome.withLength", { play, length: spokenLength(total, dict) }) : play;
+  if (!total) {
+    return translate(dict, config.play);
+  }
+  return translate(dict, config.playWithDuration, { duration: spokenLength(total, dict) });
 }
 
 function durationBadge(total) {
@@ -103,7 +105,6 @@ function facade(frame, video, dict, config) {
       ...layers,
       ...durationBadge(total),
       el("span", { className: "cover__play", "aria-hidden": "true" }),
-      el("span", { className: "cover__label", "aria-hidden": "true", text: translate(dict, config.play) }),
     ],
   );
   button.addEventListener("click", () => play(frame, video, dict, config));

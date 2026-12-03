@@ -1,7 +1,12 @@
 import { site } from "./content.js";
 import { mountFacade } from "./video-facade.js";
 
-const COVER_CONFIG = { play: "worship.play", title: "worship.videoLabel", lazy: true };
+const COVER_CONFIG = {
+  play: "worship.play",
+  playWithDuration: "worship.playWithDuration",
+  title: "worship.videoLabel",
+  lazy: true,
+};
 
 export function renderWorship(section, dict) {
   const hasVideo = Boolean(site.worshipVideo?.src);

@@ -3,7 +3,12 @@ import { icon } from "./icons.js";
 import { localized } from "./localized.js";
 import { mountFacade } from "./video-facade.js";
 
-const COVER_CONFIG = { play: "welcome.play", title: "welcome.title", lazy: false };
+const COVER_CONFIG = {
+  play: "welcome.play",
+  playWithDuration: "welcome.playWithDuration",
+  title: "welcome.title",
+  lazy: false,
+};
 
 function prepareLink(container) {
   const link = container.querySelector(".welcome__link");

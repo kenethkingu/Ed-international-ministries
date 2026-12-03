@@ -45,7 +45,7 @@ export default {
     play: "Play welcome video",
     title: "Welcome video from Ed International Ministries",
     watch: "Watch on YouTube",
-    withLength: "{play}, {length}",
+    playWithDuration: "Play welcome video, {duration}",
   },
   visit: {
     title: "Service times",
@@ -56,6 +56,7 @@ export default {
   worship: {
     title: "Praise & Worship",
     play: "Play worship video",
+    playWithDuration: "Play worship video, {duration}",
     videoLabel: "Worship video from Ed International Ministries",
   },
   newHere: {
