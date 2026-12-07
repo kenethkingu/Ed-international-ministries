@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="/assets/css/worship.css">
   <link rel="stylesheet" href="/assets/css/new-here.css">
   <link rel="stylesheet" href="/assets/css/location.css">
-  <link rel="stylesheet" href="/assets/css/photo-band.css">
+  <link rel="stylesheet" href="/assets/css/photos-header.css">
   <link rel="stylesheet" href="/assets/css/gallery.css">
   <link rel="stylesheet" href="/assets/css/lightbox.css">
   <link rel="stylesheet" href="/assets/css/action-bar.css">
@@ -80,7 +80,7 @@
           </div>
           <div class="hero__actions">
             <a class="btn btn--primary" target="_blank" rel="noopener noreferrer" data-hero-primary data-i18n="location.directions" hidden>Get directions</a>
-            <a class="hero__follow" href="#follow" data-i18n="hero.follow">Follow us</a>
+            <a class="btn btn--outline hero__follow" href="#follow" data-i18n="hero.follow">Follow us</a>
           </div>
         </div>
       </div>
@@ -175,20 +175,18 @@
       </div>
     </section>
 
-    <figure class="photo-band" data-photo-band data-reveal hidden>
-      <picture>
-        <source type="image/webp" data-photo-band-webp>
-        <img class="photo-band__image" alt="" loading="lazy" decoding="async">
-      </picture>
-      <figcaption class="photo-band__caption" hidden></figcaption>
-    </figure>
-
     <section class="section gallery" id="gallery" aria-labelledby="gallery-title" data-tone="light" data-reveal hidden>
-      <div class="container">
-        <div class="section-head">
+      <div class="photos-header" data-photos-header>
+        <picture class="photos-header__picture" hidden>
+          <source type="image/webp" data-photos-header-webp>
+          <img class="photos-header__image" alt="" loading="lazy" decoding="async">
+        </picture>
+        <div class="section-head photos-header__head">
           <h2 class="section-title" id="gallery-title" data-i18n="gallery.title">Photos</h2>
           <span class="rule" aria-hidden="true"></span>
         </div>
+      </div>
+      <div class="container">
         <ul class="gallery__grid" data-gallery-list></ul>
       </div>
     </section>

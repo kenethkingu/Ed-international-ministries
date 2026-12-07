@@ -12,7 +12,7 @@ import { icon } from "./icons.js";
 import { initIconDraw } from "./icon-draw.js";
 import { dictionary, initialLanguage, saveLanguage } from "./lang.js";
 import { renderLocation } from "./location.js";
-import { renderPhotoBand } from "./photo-band.js";
+import { renderPhotosHeader } from "./photos-header.js";
 import { renderNewHere, syncNewHereLinks } from "./new-here.js";
 import { observeReveal } from "./reveal.js";
 import { renderServiceLine } from "./service-line.js";
@@ -26,7 +26,6 @@ import { renderWorship } from "./worship.js";
 
 const followList = document.querySelector("#follow-cards");
 const hero = document.querySelector("[data-hero]");
-const photoBand = document.querySelector("[data-photo-band]");
 const aboutUsSection = document.querySelector("#about-us");
 const closingBand = document.querySelector("[data-about-closing]");
 const visitSection = document.querySelector("#visit");
@@ -102,7 +101,7 @@ function setLanguage(code) {
   renderAbout(aboutUsSection, dict, code);
   renderClosing(closingBand, code);
   renderHeroPhoto(hero, code);
-  renderPhotoBand(photoBand, code);
+  renderPhotosHeader(gallerySection, code);
   if (!aboutUsSection.hidden) {
     toneBetween(aboutUsSection, ABOUT_TONE_ABOVE, toned.find((section) => !section.hidden)?.dataset.tone);
   }

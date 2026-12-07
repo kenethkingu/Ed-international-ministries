@@ -19,7 +19,7 @@ src/assets/js/about-icons.js  the six pillar icons (inline SVG, stroke only)
 src/assets/js/stagger-reveal.js  gold rules, value cards and closing band reveal
 src/assets/js/icon-draw.js  pillar icons drawing themselves once
 src/assets/js/back-to-top.js, hero-intro.js  back to top button, tagline writing effect
-src/assets/js/hero-photo.js, photo-band.js  hero photo alt text and focus, wide photo band
+src/assets/js/hero-photo.js, photos-header.js  hero photo alt text and focus, image header of "Photos"
 src/assets/css/             styles, one file per feature (about.css, about-motion.css ...)
 src/assets/img/             images, including location-poster-v2.webp
 src/assets/video/           location-v2.mp4 (the "Our Location" video)
@@ -254,16 +254,16 @@ The welcome video and the welcome paragraph share one band right after the hero.
 The Location video is set in `locationVideo` and starts only when the play button is
 pressed; its controls appear after that.
 
-## Photo band
+## Photos header image
 
-`photoBand` in `content.js` is the wide people photo above "Photos": `image`
+`photoBand` in `content.js` is the wide photo behind the "Photos" title: `image`
 (the largest JPEG), `width`, `height`, `widths`, `alt`, optional `caption` and
-`focalPoint` (`"50% 23%"` keeps the baked-in logo fully in view). For each width in `widths` below the full width, keep
-`name-640.webp` and `name-640.jpg` beside `name.webp` and `name.jpg` (the full
-size). A caption, when given, gets a soft dark overlay; an empty caption hides.
-An empty `image` hides the band. To swap it, add the files under new names (images
-and videos are cached for a year, so a reused name would keep showing the old one)
-and change `image`. The same rule applies to a replaced video in `/assets/video/`.
+`focalPoint` (`"50% 23%"` keeps the baked-in logo fully in view). For each width in
+`widths` below the full width, keep `name-640.webp` and `name-640.jpg` beside
+`name.webp` and `name.jpg` (the full size). With an empty `image`, "Photos" is a plain
+heading. To swap it, add the files under new names (images and videos are cached for a
+year, so a reused name would keep showing the old one) and change `image`. The same
+rule applies to a replaced video in `/assets/video/`.
 
 ## Hero buttons
 

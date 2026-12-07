@@ -2,16 +2,22 @@
   width: min(100%, var(--maxw));
 }
 
+.hero__actions .btn {
+  flex: 1 1 12rem;
+}
+
 .hero__follow {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0 0.5rem;
-  color: var(--white);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.hero__follow:hover,
+.hero__follow:focus-visible {
+  border-color: var(--white);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.hero__follow:focus-visible {
+  outline-offset: 2px;
 }
 
 .hero {
@@ -70,6 +76,10 @@
 }
 
 @media (min-width: 48rem) {
+  .hero__actions .btn {
+    flex: 0 0 auto;
+  }
+
   .hero {
     min-height: min(88svh, 760px);
     padding: 7rem 1rem 4rem;
