@@ -19,6 +19,12 @@ export const site = {
       handle: "@EdInternationalMinistries",
       url: "https://www.youtube.com/@EdInternationalMinistries",
     },
+    {
+      id: "facebook",
+      name: "Facebook",
+      handle: "",
+      url: "",
+    },
   ],
   welcomeVideo: {
     src: "/assets/video/welcome-v2.mp4",
@@ -103,15 +109,71 @@ export const site = {
       },
     ],
     phones: ["+255683112244", "+255745886591", "+255652585455"],
-    mapsUrl: "https://maps.app.goo.gl/FaicGDkUBHog1wge8",
+    mapsUrl: "https://maps.app.goo.gl/3e5H9AL9rEVdc41AA",
     landmark: { en: "", sw: "" },
+  },
+  about: {
+    vision: {
+      en: "Empowering families to become the foundational church, living out the Great Commission as instructed in Matthew 28:19-20.",
+      sw: "Kuwezesha familia kuwa kanisa la msingi, zikiishi Agizo Kuu kama lilivyoagizwa katika Mathayo 28:19-20.",
+    },
+    mission: {
+      en: "We equip families to grow in faith, build strong communities, and share God's love through intentional discipleship-raising followers of Christ who impact the world with hope, truth, and service.",
+      sw: "Tunazijenga familia ili zikue katika imani, zijenge jamii imara, na kushiriki upendo wa Mungu kupitia uanafunzi wa makusudi, tukilea wafuasi wa Kristo wanaoleta matokeo duniani kwa tumaini, kweli na huduma.",
+    },
+    showReason: false,
+    reason: {
+      en: "Ed International Ministries exists to equip families to live out the love of Jesus and the Great Commission starting at home and impacting the world through faith, truth, and service.",
+      sw: "Ed International Ministries ipo ili kuzijenga familia kuishi upendo wa Yesu na Agizo Kuu, kuanzia nyumbani na kuathiri ulimwengu kupitia imani, kweli na huduma.",
+    },
+    values: [
+      { en: "Christ-Centered Living", sw: "Maisha Yanayomtazama Kristo" },
+      { en: "Family Discipleship, Biblical Truth", sw: "Uanafunzi wa Familia, Kweli ya Biblia" },
+      {
+        en: "Intentional Christ-based Relationships",
+        sw: "Mahusiano ya Makusudi Yanayojengwa juu ya Kristo",
+      },
+      { en: "Missional Living the Great Commission", sw: "Kuishi Kimisheni, Agizo Kuu" },
+      { en: "Servant Leadership", sw: "Uongozi wa Utumishi" },
+      { en: "Spirit-Led Transformation", sw: "Mabadiliko Yanayoongozwa na Roho" },
+    ],
+    strategies: [
+      { en: "Family Discipleship Training", sw: "Mafunzo ya Uanafunzi wa Familia" },
+      { en: "Community-Building Initiatives", sw: "Miradi ya Kujenga Jamii" },
+      {
+        en: "Biblical Education and Leadership Development",
+        sw: "Elimu ya Biblia na Ukuzaji wa Viongozi",
+      },
+      { en: "Missional Living Programs", sw: "Programu za Maisha ya Kimisheni" },
+      {
+        en: "Digital Engagement and Resource Hub",
+        sw: "Ushirikiano wa Kidijitali na Kituo cha Rasilimali",
+      },
+      {
+        en: "Partnership and Church Collaboration",
+        sw: "Ushirikiano na Makanisa Mengine",
+      },
+      {
+        en: "Outreach and Impact Evaluation",
+        sw: "Huduma ya Nje na Tathmini ya Athari",
+      },
+    ],
+    pillarsTitle: { en: "", sw: "" },
+    pillars: [
+      { icon: "cup", label: { en: "Communion", sw: "Meza ya Bwana" } },
+      { icon: "leaves", label: { en: "Growth", sw: "Ukuaji" } },
+      { icon: "waves", label: { en: "Baptism", sw: "Ubatizo" } },
+      { icon: "book", label: { en: "Discipleship", sw: "Uanafunzi" } },
+      { icon: "flame", label: { en: "Spirit", sw: "Roho" } },
+      { icon: "dove", label: { en: "Missions", sw: "Misheni" } },
+    ],
+    closing: { text: { en: "Jehovah Is God", sw: "" }, reference: "Joshua 22:34" },
   },
   whatsapp: {
     number: "",
     comingMessage: { en: "", sw: "" },
     prayerMessage: { en: "", sw: "" },
   },
-  verse: { text: { en: "", sw: "" } },
   newHere: [],
   photos: [
     {

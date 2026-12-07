@@ -21,3 +21,8 @@ export function applyTones(sections) {
     section.dataset.tone = previous;
   });
 }
+
+export function toneBetween(section, aboveTone, below) {
+  const taken = new Set([aboveTone, below?.dataset.tone]);
+  section.dataset.tone = [MID, DARK, LIGHT].find((tone) => !taken.has(tone));
+}

@@ -5,6 +5,7 @@ import en from "../src/assets/js/i18n/en.js";
 import { site } from "../src/assets/js/content.js";
 import { jsonLd, noscriptFallback, videoPoster } from "./html-fragments.mjs";
 import { writeQrFiles } from "./qr.mjs";
+import { validSocials } from "../src/assets/js/social-links.js";
 import { resolveSiteUrl } from "./site-url.mjs";
 import { safeHttpsUrl } from "../src/assets/js/safe-url.js";
 
@@ -36,7 +37,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://w
 await writeFile(path.join(distDir, "sitemap.xml"), sitemap);
 
 const qrTargets = [
-  ...site.socials.map(({ id, url }) => ({ id, url })),
+  ...validSocials().map(({ id, url }) => ({ id, url })),
   { id: "site", url: `${origin}/` },
 ];
 await writeQrFiles(qrTargets, path.join(distDir, "qr"));

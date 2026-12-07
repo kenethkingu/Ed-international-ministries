@@ -37,7 +37,9 @@
   <link rel="stylesheet" href="/assets/css/lightbox.css">
   <link rel="stylesheet" href="/assets/css/action-bar.css">
   <link rel="stylesheet" href="/assets/css/footer.css">
+  <link rel="stylesheet" href="/assets/css/about.css">
   <link rel="stylesheet" href="/assets/css/motion.css">
+  <link rel="stylesheet" href="/assets/css/about-motion.css">
   <link rel="stylesheet" href="/assets/css/intro.css">
   <link rel="stylesheet" href="/assets/css/back-to-top.css">
   <!--JSON_LD-->
@@ -68,7 +70,6 @@
             <span data-i18n="hero.tagline1">A Strong Family,</span>
             <span class="accent" data-i18n="hero.tagline2">A Strong Church!</span>
           </p>
-          <p class="hero__verse" data-verse hidden></p>
           <div class="hero__info">
             <p class="hero__location">Boko, Dar es Salaam, Tanzania</p>
             <a class="hero__service" href="#visit" data-service-badge hidden><span data-service-line></span></a>
@@ -92,10 +93,31 @@
 
     <section class="about" id="about" aria-labelledby="about-title" data-reveal>
       <div class="container">
-        <p class="eyebrow" data-i18n="about.eyebrow">About us</p>
         <h2 class="about__title" id="about-title">Ed International Ministries</h2>
         <span class="rule" aria-hidden="true"></span>
         <p class="about__body" data-i18n="about.body">Is a lively Pentecostal church where you can experience powerful, meaningful worship and the preaching and teaching of the truth of the Word of God!</p>
+      </div>
+    </section>
+
+    <section class="section about-us" id="about-us" aria-labelledby="about-us-title" data-tone="mid" hidden>
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="about-us-title" data-i18n="aboutUs.title">About us</h2>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <div class="about-us__statements" data-about-statements></div>
+        <div class="about-us__block" data-about-values-block>
+          <h3 class="about-us__heading" data-i18n="aboutUs.values">Core Values</h3>
+          <ul class="values" data-about-values data-stagger></ul>
+        </div>
+        <div class="about-us__block" data-about-pillars-block>
+          <h3 class="about-us__heading" data-about-pillars-title hidden></h3>
+          <ul class="pillars" data-about-pillars></ul>
+        </div>
+        <details class="strategies" data-about-strategies-block>
+          <summary data-i18n="aboutUs.strategies">Our strategies</summary>
+          <ul class="strategies__list" data-about-strategies></ul>
+        </details>
       </div>
     </section>
 
@@ -193,6 +215,12 @@
       </div>
     </section>
 
+    <section class="closing" data-closing data-about-closing hidden>
+      <div class="container closing__inner">
+        <p class="closing__text" data-closing-text></p>
+        <p class="closing__reference" data-closing-reference></p>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -233,7 +261,6 @@
     </div>
     <div class="container footer__bottom">
       <p class="footer__copy">&copy; <span data-footer-year>2026</span> Ed International Ministries</p>
-      <p class="footer__verse" data-verse hidden></p>
     </div>
   </footer>
 

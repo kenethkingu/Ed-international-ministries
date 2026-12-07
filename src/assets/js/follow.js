@@ -1,6 +1,6 @@
-import { site } from "./content.js";
 import { el } from "./dom.js";
 import { translate } from "./lang.js";
+import { validSocials } from "./social-links.js";
 
 const WIDE_SCREEN = "(min-width: 720px)";
 
@@ -40,7 +40,7 @@ function card(social, dict) {
 }
 
 export function renderFollow(container, dict) {
-  container.replaceChildren(...site.socials.map((social) => card(social, dict)));
+  container.replaceChildren(...validSocials().map((social) => card(social, dict)));
   const open = globalThis.matchMedia(WIDE_SCREEN).matches;
   for (const details of container.querySelectorAll("details")) {
     details.open = open;

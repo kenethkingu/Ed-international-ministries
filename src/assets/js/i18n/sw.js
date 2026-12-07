@@ -11,14 +11,19 @@ export default {
     eyebrow: "Karibu",
     tagline1: "Familia Imara,",
     tagline2: "Kanisa Imara!",
-    verse: "Yoshua 22:34",
     follow: "Tufuate",
     homeLabel: "Ed International Ministries, rudi juu",
     service: "Ibada ya {day} {time}",
   },
   about: {
-    eyebrow: "Kuhusu sisi",
     body: "Kanisa la Kipentekoste lenye uhai ambapo unaweza kupata ibada yenye nguvu na maana, pamoja na mahubiri na mafundisho ya kweli ya Neno la Mungu!",
+  },
+  aboutUs: {
+    title: "Kuhusu sisi",
+    vision: "Dira",
+    mission: "Dhamira",
+    values: "Misingi Yetu",
+    strategies: "Mikakati yetu",
   },
   follow: {
     title: "Tufuate",

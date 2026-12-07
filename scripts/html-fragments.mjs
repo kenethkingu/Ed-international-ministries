@@ -1,5 +1,6 @@
 import { formatPhone, telHref, validPhones } from "../src/assets/js/phone.js";
 import { safeHttpsUrl } from "../src/assets/js/safe-url.js";
+import { validSocials } from "../src/assets/js/social-links.js";
 import { openingHours } from "./opening-hours.mjs";
 
 const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -33,7 +34,7 @@ export function jsonLd(site, origin, description) {
       addressCountry: "TZ",
     },
     ...contactData(site),
-    sameAs: site.socials.map((social) => social.url),
+    sameAs: validSocials().map((social) => social.url),
   };
   const json = JSON.stringify(data).replaceAll("<", "\\u003c");
   return `<script type="application/ld+json">${json}</script>`;
@@ -79,7 +80,7 @@ function directionsFallback(site, dict) {
 }
 
 export function noscriptFallback(site, dict) {
-  const social = site.socials
+  const social = validSocials()
     .map(
       (item) =>
         `<li><a href="${escapeHtml(item.url)}" rel="noopener noreferrer">${escapeHtml(item.name)} ${escapeHtml(item.handle)}</a></li>`,

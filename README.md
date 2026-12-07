@@ -14,7 +14,12 @@ src/assets/js/content.js    EDIT THIS: social links, welcome video, service time
                             phones, map link, landmark, photos, "New here" answers
 src/assets/js/i18n/         en.js and sw.js, all the words on the page
 src/assets/js/*.js          one small file per feature (schedule, contact, location ...)
-src/assets/css/             styles, one file per feature
+src/assets/js/about.js      "About us" section and closing band (data: about in content.js)
+src/assets/js/about-icons.js  the six pillar icons (inline SVG, stroke only)
+src/assets/js/stagger-reveal.js  gold rules, value cards and closing band reveal
+src/assets/js/icon-draw.js  pillar icons drawing themselves once
+src/assets/js/back-to-top.js, hero-intro.js  back to top button, tagline writing effect
+src/assets/css/             styles, one file per feature (about.css, about-motion.css ...)
 src/assets/img/             images, including location-poster-v2.webp
 src/assets/video/           location-v2.mp4 (the "Our Location" video)
 scripts/build.mjs           copies src to dist and generates the QR codes
@@ -23,6 +28,16 @@ vercel.json                 Vercel settings and security headers
 
 Everything is edited in `src/assets/js/content.js`. A section with no data is
 hidden completely.
+
+## About us
+
+`about` in `content.js` holds the vision, mission, six core values, seven
+strategies, six pillars (an `icon` key and a bilingual `label`) and the closing
+line. Each block hides when its data is empty, and the whole section hides when
+every block is empty. `showReason: false` keeps the "reason" text in the data
+but off the page; set it to `true` to show it under the mission. `pillarsTitle`
+adds a heading above the pillars when it has text. The closing line shows the
+English text in both languages while its Swahili text is empty.
 
 ## Service times
 
@@ -212,8 +227,8 @@ button. It stays hidden without JavaScript.
 
 The footer is built from the same data as the rest of the page: `socials`,
 `visit.phones`, `visit.mapsUrl` and the featured day in `visit.schedule`. A
-group with no data disappears. The hero and the footer show the Bible verse only when
-`verse.text` has text in `content.js`, in both languages. The three social links are also written in
+group with no data disappears. Facebook is listed in `socials` with an empty
+`url`; it stays hidden until you paste a full https address there. The three social links are also written in
 `src/index.html` for visitors without JavaScript, so change them there too if a
 link ever changes.
 
@@ -252,6 +267,23 @@ npx serve dist
 
 Optional: set `SITE_URL` (for example `https://eim.or.tz`) if the QR code,
 share image and sitemap should use a different address.
+
+## Swahili to review
+
+Added in this round (please have someone from the church read them):
+
+- Labels: "Kuhusu sisi", "Dira", "Dhamira", "Misingi Yetu", "Mikakati yetu".
+- Vision, mission and the optional reason text.
+- Core values: Maisha Yanayomtazama Kristo; Uanafunzi wa Familia, Kweli ya Biblia; Mahusiano ya Makusudi Yanayojengwa juu ya Kristo; Kuishi Kimisheni, Agizo Kuu; Uongozi wa Utumishi; Mabadiliko Yanayoongozwa na Roho.
+- Strategies: Mafunzo ya Uanafunzi wa Familia; Miradi ya Kujenga Jamii; Elimu ya Biblia na Ukuzaji wa Viongozi; Programu za Maisha ya Kimisheni; Ushirikiano wa Kidijitali na Kituo cha Rasilimali; Ushirikiano na Makanisa Mengine; Huduma ya Nje na Tathmini ya Athari.
+- Pillars: Meza ya Bwana, Ukuaji, Ubatizo, Uanafunzi, Roho, Misheni.
+
+## Fields still empty and hidden
+
+- `visit.landmark` (Location landmark line)
+- `about.pillarsTitle` (heading above the pillars)
+- `about.closing.text.sw` (the English text is shown instead)
+- `socials` entry `facebook`: its `url` and `handle`
 
 ## Notes
 

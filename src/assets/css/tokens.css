@@ -32,7 +32,6 @@
   --space-hero-actions-above: 1.75rem;
 
   --duration-fast: 0.15s;
-  --duration-hero: 0.35s;
   --duration-medium: 0.5s;
   --stagger: 60ms;
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);

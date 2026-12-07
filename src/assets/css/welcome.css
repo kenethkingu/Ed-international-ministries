@@ -38,7 +38,6 @@
   align-items: center;
   gap: 0.75rem;
   width: 100%;
-  animation: rise 0.9s ease 0.15s both;
 }
 
 .welcome__leader {

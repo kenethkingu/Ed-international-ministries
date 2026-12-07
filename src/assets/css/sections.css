@@ -76,13 +76,6 @@
   }
 }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(1.25rem);
-  }
-}
-
 .hero__content {
   width: min(100%, 44rem);
 }
@@ -112,12 +105,6 @@
   line-height: 1.15;
 }
 
-.hero__verse {
-  margin-top: 0.5rem;
-  color: var(--mist);
-  font-style: italic;
-}
-
 .hero__info {
   display: flex;
   flex-wrap: wrap;
@@ -141,6 +128,7 @@
 
   .hero {
     padding-top: var(--space-hero-pad-top-wide);
+    padding-bottom: var(--space-hero-pad-top-wide);
   }
 }
 
@@ -168,10 +156,6 @@
   background: var(--teal-100);
   color: var(--ink);
   text-align: center;
-}
-
-.about .eyebrow {
-  color: var(--teal-700);
 }
 
 .about__title,
@@ -225,8 +209,10 @@
 
 .reveal {
   opacity: 0;
-  transform: translateY(1.5rem);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(1rem);
+  transition:
+    opacity var(--duration-medium) var(--ease-out),
+    transform var(--duration-medium) var(--ease-out);
 }
 
 .reveal.is-visible {

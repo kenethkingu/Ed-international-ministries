@@ -1,0 +1,108 @@
+.rule--draw {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-medium) var(--ease-out);
+}
+
+.rule--draw.is-in {
+  transform: none;
+}
+
+.stagger--pending .stagger-item {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity var(--duration-medium) var(--ease-out),
+    transform var(--duration-medium) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 75ms);
+}
+
+.stagger--pending.is-in .stagger-item {
+  opacity: 1;
+  transform: none;
+}
+
+.stagger-item:nth-child(2) {
+  --i: 1;
+}
+
+.stagger-item:nth-child(3) {
+  --i: 2;
+}
+
+.stagger-item:nth-child(4) {
+  --i: 3;
+}
+
+.stagger-item:nth-child(5) {
+  --i: 4;
+}
+
+.stagger-item:nth-child(n + 6) {
+  --i: 5;
+}
+
+.draw--pending .pillar path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.draw--pending .pillar__label {
+  opacity: 0;
+}
+
+.draw--pending.is-in .pillar path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.9s ease-out calc(var(--i, 0) * 120ms);
+}
+
+.draw--pending.is-in .pillar__label {
+  opacity: 1;
+  transition: opacity 0.4s ease-out calc(0.9s + var(--i, 0) * 120ms);
+}
+
+.pillar:nth-child(2) {
+  --i: 1;
+}
+
+.pillar:nth-child(3) {
+  --i: 2;
+}
+
+.pillar:nth-child(4) {
+  --i: 3;
+}
+
+.pillar:nth-child(5) {
+  --i: 4;
+}
+
+.pillar:nth-child(n + 6) {
+  --i: 5;
+}
+
+.closing--pending {
+  opacity: 0;
+  transform: scale(0.97);
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out);
+}
+
+.closing--pending.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.is-animating,
+.is-animating .stagger-item {
+  will-change: opacity, transform;
+}
+
+.is-animating .pillar path {
+  will-change: stroke-dashoffset;
+}
+
+.is-animating .pillar__label {
+  will-change: opacity;
+}

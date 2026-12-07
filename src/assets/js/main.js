@@ -1,3 +1,4 @@
+import { renderAbout, renderClosing } from "./about.js";
 import { renderActionBar } from "./action-bar.js";
 import { initBackToTop } from "./back-to-top.js";
 import { site } from "./content.js";
@@ -7,20 +8,23 @@ import { renderGallery } from "./gallery.js";
 import { renderHeroPrimary } from "./hero-actions.js";
 import { initHeroIntro } from "./hero-intro.js";
 import { icon } from "./icons.js";
+import { initIconDraw } from "./icon-draw.js";
 import { dictionary, initialLanguage, saveLanguage } from "./lang.js";
 import { renderLocation } from "./location.js";
 import { renderNewHere, syncNewHereLinks } from "./new-here.js";
 import { observeReveal } from "./reveal.js";
 import { renderServiceLine } from "./service-line.js";
 import { bindShare } from "./share.js";
-import { applyTones } from "./tones.js";
+import { initStaggerReveal } from "./stagger-reveal.js";
+import { applyTones, toneBetween } from "./tones.js";
 import { applyDictionary } from "./translate-dom.js";
-import { renderVerse } from "./verse.js";
 import { renderVisit } from "./visit.js";
 import { renderWelcome } from "./welcome-video.js";
 import { renderWorship } from "./worship.js";
 
 const followList = document.querySelector("#follow-cards");
+const aboutUsSection = document.querySelector("#about-us");
+const closingBand = document.querySelector("[data-about-closing]");
 const visitSection = document.querySelector("#visit");
 const worshipSection = document.querySelector("#worship");
 const newHereSection = document.querySelector("#new-here");
@@ -29,7 +33,6 @@ const gallerySection = document.querySelector("#gallery");
 const welcome = document.querySelector("#welcome");
 const heroPrimary = document.querySelector("[data-hero-primary]");
 const newHereLinks = document.querySelectorAll("[data-new-here-link]");
-const verses = document.querySelectorAll("[data-verse]");
 const serviceLine = document.querySelector("[data-service-line]");
 const serviceBadge = document.querySelector("[data-service-badge]");
 const actionBar = document.querySelector("[data-action-bar]");
@@ -38,6 +41,7 @@ const footerLinks = footer.querySelector("[data-footer-church-links]");
 const toggles = document.querySelectorAll("[data-lang]");
 const toned = [visitSection, worshipSection, newHereSection, locationSection, gallerySection];
 
+const ABOUT_TONE_ABOVE = "light";
 const SWITCHING_CLASS = "is-switching";
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const MS_PER_SECOND = 1000;
@@ -81,9 +85,6 @@ function setLanguage(code) {
   applyDictionary(document, dict);
   renderWelcome(welcome, dict);
   renderHeroPrimary(heroPrimary, dict);
-  for (const verse of verses) {
-    renderVerse(verse, dict, code);
-  }
   renderServiceLine(serviceLine, dict, code);
   syncServiceBadge();
   renderFollow(followList, dict);
@@ -95,6 +96,11 @@ function setLanguage(code) {
   renderLocation(locationSection, code);
   renderGallery(gallerySection, dict, code);
   applyTones(toned);
+  renderAbout(aboutUsSection, dict, code);
+  renderClosing(closingBand, code);
+  if (!aboutUsSection.hidden) {
+    toneBetween(aboutUsSection, ABOUT_TONE_ABOVE, toned.find((section) => !section.hidden));
+  }
   for (const button of toggles) {
     button.setAttribute("aria-pressed", String(button.dataset.lang === code));
   }
@@ -116,3 +122,5 @@ renderActionBar(actionBar);
 initBackToTop(document.querySelector("[data-back-to-top]"));
 setLanguage(current);
 observeReveal(document.querySelectorAll("[data-reveal]"));
+initStaggerReveal();
+initIconDraw();

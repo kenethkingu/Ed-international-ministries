@@ -11,14 +11,19 @@ export default {
     eyebrow: "Welcome",
     tagline1: "A Strong Family,",
     tagline2: "A Strong Church!",
-    verse: "Joshua 22:34",
     follow: "Follow us",
     homeLabel: "Ed International Ministries, back to top",
     service: "{day} service {time}",
   },
   about: {
-    eyebrow: "About us",
     body: "Is a lively Pentecostal church where you can experience powerful, meaningful worship and the preaching and teaching of the truth of the Word of God!",
+  },
+  aboutUs: {
+    title: "About us",
+    vision: "Vision",
+    mission: "Mission",
+    values: "Core Values",
+    strategies: "Our strategies",
   },
   follow: {
     title: "Follow us",

@@ -3,8 +3,12 @@ import { el } from "./dom.js";
 import { hasIcon, icon } from "./icons.js";
 import { safeHttpsUrl } from "./safe-url.js";
 
-export function validSocials() {
-  return site.socials.filter((social) => safeHttpsUrl(social.url));
+export function validSocials(ids) {
+  const valid = site.socials.filter((social) => safeHttpsUrl(social.url));
+  if (!ids) {
+    return valid;
+  }
+  return ids.flatMap((id) => valid.filter((social) => social.id === id));
 }
 
 export function socialItem(social) {
