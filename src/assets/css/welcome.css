@@ -40,12 +40,12 @@
 }
 
 .welcome__leader-name {
-  color: var(--white);
+  color: var(--heading);
   font-weight: 700;
 }
 
 .welcome__leader-role {
-  color: var(--mist);
+  color: var(--muted);
 }
 
 .welcome__link {

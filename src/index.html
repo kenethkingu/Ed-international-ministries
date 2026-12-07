@@ -86,24 +86,21 @@
       </div>
     </section>
 
-    <div class="section welcome-band" data-tone="mid" data-reveal>
-      <div class="container">
+    <section class="section welcome-band" data-tone="light" aria-labelledby="about-title" data-reveal>
+      <div class="container welcome-band__grid">
         <div class="welcome" id="welcome">
           <div class="video-frame video-frame--vertical" data-welcome-frame><!--WELCOME_POSTER--></div>
           <p class="welcome__leader" data-welcome-leader hidden>
             <strong class="welcome__leader-name"></strong>
             <span class="welcome__leader-role" hidden></span>
           </p>
-          <a class="btn btn--outline welcome__link" href="%WELCOME_URL%" target="_blank" rel="noopener noreferrer"><span data-i18n="welcome.watch">Watch on YouTube</span></a>
+          <a class="btn btn--outline btn--outline-dark welcome__link" href="%WELCOME_URL%" target="_blank" rel="noopener noreferrer"><span data-i18n="welcome.watch">Watch on YouTube</span></a>
         </div>
-      </div>
-    </div>
-
-    <section class="about" id="about" aria-labelledby="about-title" data-reveal>
-      <div class="container">
-        <h2 class="about__title" id="about-title">Ed International Ministries</h2>
-        <span class="rule" aria-hidden="true"></span>
-        <p class="about__body" data-i18n="about.body">Is a lively Pentecostal church where you can experience powerful, meaningful worship and the preaching and teaching of the truth of the Word of God!</p>
+        <div class="about" id="about">
+          <h2 class="about__title" id="about-title">Ed International Ministries</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <p class="about__body" data-i18n="about.body">Is a lively Pentecostal church where you can experience powerful, meaningful worship and the preaching and teaching of the truth of the Word of God!</p>
+        </div>
       </div>
     </section>
 
@@ -168,12 +165,7 @@
           <span class="rule" aria-hidden="true"></span>
         </div>
         <div class="location__layout">
-          <div class="video-frame video-frame--location">
-            <video controls playsinline preload="none" poster="/assets/img/location-poster-v2.webp" width="720" height="1160" aria-label="Video showing where Ed International Ministries is on the map" data-i18n-label="location.videoLabel">
-              <source src="/assets/video/location-v2.mp4" type="video/mp4">
-              <span data-i18n="location.fallback">Your browser cannot play this video.</span>
-            </video>
-          </div>
+          <div class="video-frame video-frame--location" data-location-frame><!--LOCATION_POSTER--></div>
           <div class="location__details">
             <p class="location__address">Boko, Dar es Salaam, Tanzania</p>
             <p class="location__landmark" data-location-landmark hidden></p>

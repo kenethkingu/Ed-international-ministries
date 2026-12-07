@@ -72,6 +72,7 @@ export default {
   location: {
     title: "Our Location",
     directions: "Get directions",
+    play: "Play location video",
     videoLabel: "Video showing where Ed International Ministries is on the map",
     fallback: "Your browser cannot play this video.",
   },

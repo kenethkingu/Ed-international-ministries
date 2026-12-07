@@ -246,13 +246,19 @@ next to it they are used first. Then set `image`, `width` and `height`. The buil
 writes the `<picture>` and the preload tag. Leave `imageAlt` empty if the photo
 is only decoration.
 
-The welcome video sits in its own band right after the hero.
+On wide screens (1360 px and up) the photo fills the right 70% of the hero and
+fades into teal on the left, so the text never sits on the face; below that the photo
+is a band at the top with the text underneath. `focalPoint` is `"66% 0%"`: it keeps the
+top of the photo (the raised hands) in view and picks which side is kept on phones.
+The welcome video and the welcome paragraph share one band right after the hero.
+The Location video is set in `locationVideo` and starts only when the play button is
+pressed; its controls appear after that.
 
 ## Photo band
 
 `photoBand` in `content.js` is the wide people photo above "Photos": `image`
 (the largest JPEG), `width`, `height`, `widths`, `alt`, optional `caption` and
-`focalPoint`. For each width in `widths` below the full width, keep
+`focalPoint` (`"50% 23%"` keeps the baked-in logo fully in view). For each width in `widths` below the full width, keep
 `name-640.webp` and `name-640.jpg` beside `name.webp` and `name.jpg` (the full
 size). A caption, when given, gets a soft dark overlay; an empty caption hides.
 An empty `image` hides the band. To swap it, add the files under new names (images
@@ -304,6 +310,7 @@ Added in this round (please have someone from the church read them):
 - Core values: Maisha Yanayomtazama Kristo; Uanafunzi wa Familia, Kweli ya Biblia; Mahusiano ya Makusudi Yanayojengwa juu ya Kristo; Kuishi Kimisheni, Agizo Kuu; Uongozi wa Utumishi; Mabadiliko Yanayoongozwa na Roho.
 - Pillars: Meza ya Bwana, Ukuaji, Ubatizo, Uanafunzi, Roho, Misheni.
 - Follow us QR toggle: "Ficha msimbo wa QR".
+- Location video play button: "Cheza video ya mahali".
 - Photo alt texts (in `content.js`): "Mchungaji akiomba kwenye mimbari"; "Mwabudu akiwa ameinua mikono wazi, akiimba kwa furaha wakati wa ibada"; "Mpiga ngoma akipiga wakati wa ibada"; "Waabudu wakikumbatiana na kuomba pamoja"; "Mshiriki wa timu ya ibada akipiga ngoma ya konga wakati wa ibada"; "Kiongozi wa ibada akiimba huku ameinua mkono mmoja"; "Kiongozi wa ibada akiimba kwa kutumia kipaza sauti".
 
 ## Fields still empty and hidden

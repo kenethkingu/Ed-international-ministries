@@ -135,12 +135,15 @@
   margin-top: var(--space-hero-actions-above);
 }
 
-.about,
 .invite {
   --focus: var(--teal-800);
   padding: var(--space-6) 0;
   background: var(--teal-100);
   color: var(--ink);
+  text-align: center;
+}
+
+.about {
   text-align: center;
 }
 

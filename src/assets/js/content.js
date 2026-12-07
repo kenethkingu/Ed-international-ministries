@@ -66,7 +66,7 @@ export const site = {
     height: 1412,
     widths: [640, 1024, 1600, 2160],
     imageAlt: { en: "", sw: "" },
-    focalPoint: "60% 40%",
+    focalPoint: "66% 0%",
   },
   photoBand: {
     image: "/assets/img/eim-joy.jpg",
@@ -78,7 +78,19 @@ export const site = {
       sw: "Mwabudu akiwa ameinua mikono wazi, akiimba kwa furaha wakati wa ibada",
     },
     caption: { en: "", sw: "" },
-    focalPoint: "50% 35%",
+    focalPoint: "50% 23%",
+  },
+  locationVideo: {
+    src: "/assets/video/location-v2.mp4",
+    poster: {
+      src: "/assets/img/location-poster-v2.webp",
+      width: 720,
+      height: 1160,
+      alt: { en: "", sw: "" },
+    },
+    width: 720,
+    height: 1160,
+    captions: [],
   },
   visit: {
     schedule: [

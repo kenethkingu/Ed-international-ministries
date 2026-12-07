@@ -72,6 +72,7 @@ export default {
   location: {
     title: "Mahali Tulipo",
     directions: "Pata maelekezo",
+    play: "Cheza video ya mahali",
     videoLabel: "Video inayoonyesha mahali Ed International Ministries ilipo kwenye ramani",
     fallback: "Kivinjari chako hakiwezi kucheza video hii.",
   },

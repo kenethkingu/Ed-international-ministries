@@ -26,7 +26,6 @@ import { renderWorship } from "./worship.js";
 
 const followList = document.querySelector("#follow-cards");
 const hero = document.querySelector("[data-hero]");
-const welcomeBand = document.querySelector(".welcome-band");
 const photoBand = document.querySelector("[data-photo-band]");
 const aboutUsSection = document.querySelector("#about-us");
 const closingBand = document.querySelector("[data-about-closing]");
@@ -46,8 +45,6 @@ const toggles = document.querySelectorAll("[data-lang]");
 const toned = [visitSection, worshipSection, newHereSection, locationSection, gallerySection];
 
 const ABOUT_TONE_ABOVE = "light";
-const WELCOME_TONE_ABOVE = "dark";
-const WELCOME_TONE_BELOW = "light";
 const SWITCHING_CLASS = "is-switching";
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const MS_PER_SECOND = 1000;
@@ -99,14 +96,13 @@ function setLanguage(code) {
   renderNewHere(newHereSection, code);
   syncNewHereLinks(newHereSection, footerLinks, dict);
   renderFooter(footer, dict, code);
-  renderLocation(locationSection, code);
+  renderLocation(locationSection, dict, code);
   renderGallery(gallerySection, dict, code);
   applyTones(toned);
   renderAbout(aboutUsSection, dict, code);
   renderClosing(closingBand, code);
   renderHeroPhoto(hero, code);
   renderPhotoBand(photoBand, code);
-  toneBetween(welcomeBand, WELCOME_TONE_ABOVE, WELCOME_TONE_BELOW);
   if (!aboutUsSection.hidden) {
     toneBetween(aboutUsSection, ABOUT_TONE_ABOVE, toned.find((section) => !section.hidden)?.dataset.tone);
   }

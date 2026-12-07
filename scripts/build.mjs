@@ -25,6 +25,7 @@ function fill(text) {
     .replace("<!--JSON_LD-->", jsonLd(site, origin, en.meta.description))
     .replace("<!--NOSCRIPT_FALLBACK-->", noscriptFallback(site, en))
     .replace("<!--WELCOME_POSTER-->", videoPoster(site.welcomeVideo))
+    .replace("<!--LOCATION_POSTER-->", videoPoster(site.locationVideo, "lazy"))
     .replace("<!--WORSHIP_POSTER-->", videoPoster(site.worshipVideo, "lazy"))
     .replaceAll("%WELCOME_URL%", safeHttpsUrl(site.welcomeVideo?.youtubeUrl) ?? "");
 }
