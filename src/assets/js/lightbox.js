@@ -2,12 +2,13 @@ import { el } from "./dom.js";
 import { icon } from "./icons.js";
 import { translate } from "./lang.js";
 import { localized } from "./localized.js";
+import { largeSrc } from "./photo-sources.js";
 
 const SWIPE_THRESHOLD = 50;
 const OPEN_CLASS = "lightbox-open";
 const KEEP_OPEN_SELECTOR = "img, button, figcaption, .lightbox__counter";
 
-const state = { photos: [], dict: null, lang: "en", index: 0, tileAt: () => null };
+const state = { photos: [], dict: null, lang: "en", index: 0, opener: null, tileAt: () => null };
 const preloaded = new Set();
 let parts = null;
 let swipeStart = null;
@@ -26,16 +27,15 @@ function label(key, vars) {
 }
 
 function preload(index) {
-  const { src } = state.photos[(index + total()) % total()];
+  const src = largeSrc(state.photos[(index + total()) % total()]);
   if (!preloaded.has(src)) {
     preloaded.add(src);
     new Image().src = src;
   }
 }
 
-function preloadNeighbors() {
+function preloadNext() {
   if (total() > 1) {
-    preload(state.index - 1);
     preload(state.index + 1);
   }
 }
@@ -45,7 +45,7 @@ function render() {
   const alt = localized(photo.alt, state.lang);
   const position = label("position", { n: state.index + 1, total: total() });
   const { dialog, image, caption, counter, previous, next, close } = parts;
-  image.src = photo.src;
+  image.src = largeSrc(photo);
   image.alt = alt;
   image.width = photo.width;
   image.height = photo.height;
@@ -63,7 +63,7 @@ function render() {
 function goTo(index) {
   state.index = (index + total()) % total();
   render();
-  preloadNeighbors();
+  preloadNext();
 }
 
 const KEY_ACTIONS = {
@@ -110,7 +110,8 @@ function onPointerUp(event) {
 
 function onClose() {
   document.documentElement.classList.remove(OPEN_CLASS);
-  state.tileAt(state.index)?.focus();
+  const opener = state.opener?.isConnected && !state.opener.closest("[hidden]") ? state.opener : null;
+  (opener ?? state.tileAt(state.index))?.focus();
 }
 
 function button(name, className, onActivate) {
@@ -146,13 +147,14 @@ function build() {
   return { dialog, image, caption, counter, previous, next, close };
 }
 
-export function openLightbox(index) {
+export function openLightbox(index, opener) {
   parts ??= build();
   state.index = index;
+  state.opener = opener;
   render();
   parts.dialog.showModal();
   document.documentElement.classList.add(OPEN_CLASS);
-  preloadNeighbors();
+  preloadNext();
 }
 
 export function updateLightbox(data) {

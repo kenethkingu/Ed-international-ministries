@@ -79,7 +79,9 @@ export default {
   gallery: {
     title: "Picha",
     position: "Picha {n} kati ya {total}",
-    counter: "{n} / {total}",
+    counter: "{n} kati ya {total}",
+    more: "Onyesha picha zaidi",
+    fewer: "Onyesha picha chache",
     enlarge: "Kuza picha",
     previous: "Picha iliyotangulia",
     next: "Picha inayofuata",

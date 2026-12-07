@@ -79,7 +79,9 @@ export default {
   gallery: {
     title: "Photos",
     position: "Photo {n} of {total}",
-    counter: "{n} / {total}",
+    counter: "{n} of {total}",
+    more: "Show more photos",
+    fewer: "Show fewer photos",
     enlarge: "Enlarge photo",
     previous: "Previous photo",
     next: "Next photo",

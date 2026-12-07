@@ -36,8 +36,8 @@
   <link rel="stylesheet" href="/assets/css/worship.css">
   <link rel="stylesheet" href="/assets/css/new-here.css">
   <link rel="stylesheet" href="/assets/css/location.css">
-  <link rel="stylesheet" href="/assets/css/photos-header.css">
   <link rel="stylesheet" href="/assets/css/gallery.css">
+  <link rel="stylesheet" href="/assets/css/gallery-grid.css">
   <link rel="stylesheet" href="/assets/css/lightbox.css">
   <link rel="stylesheet" href="/assets/css/action-bar.css">
   <link rel="stylesheet" href="/assets/css/footer.css">
@@ -176,18 +176,18 @@
     </section>
 
     <section class="section gallery" id="gallery" aria-labelledby="gallery-title" data-tone="light" data-reveal hidden>
-      <div class="photos-header" data-photos-header>
-        <picture class="photos-header__picture" hidden>
-          <source type="image/webp" data-photos-header-webp>
-          <img class="photos-header__image" alt="" loading="lazy" decoding="async">
-        </picture>
-        <div class="section-head photos-header__head">
+      <div class="container">
+        <div class="section-head">
           <h2 class="section-title" id="gallery-title" data-i18n="gallery.title">Photos</h2>
           <span class="rule" aria-hidden="true"></span>
         </div>
-      </div>
-      <div class="container">
-        <ul class="gallery__grid" data-gallery-list></ul>
+        <ul class="gallery__grid" id="gallery-list" data-gallery-list></ul>
+        <div class="gallery__more" data-gallery-more hidden>
+          <button type="button" class="btn btn--outline gallery__more-button" aria-expanded="false" aria-controls="gallery-list">
+            <span data-gallery-more-label>Show more photos</span>
+            <span class="gallery__badge" data-gallery-more-count></span>
+          </button>
+        </div>
       </div>
     </section>
 

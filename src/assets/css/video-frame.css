@@ -3,6 +3,7 @@
   --frame-max-height: 80svh;
   --play-size: 5rem;
   --play-top: 50%;
+  --play-left: 50%;
 }
 
 .video-frame--vertical {
@@ -43,7 +44,7 @@
 
 .cover__play {
   position: absolute;
-  inset: var(--play-top) auto auto 50%;
+  inset: var(--play-top) auto auto var(--play-left);
   width: var(--play-size);
   height: var(--play-size);
   margin: calc(var(--play-size) / -2) 0 0 calc(var(--play-size) / -2);

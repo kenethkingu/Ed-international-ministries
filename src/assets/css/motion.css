@@ -28,19 +28,13 @@
   --card-step: 4;
 }
 
-.gallery__tile:hover {
-  transform: none;
-}
-
 @media (hover: hover) {
-  .btn:hover,
-  .gallery__tile:hover {
+  .btn:hover {
     transform: translateY(var(--lift));
   }
 }
 
-.btn:active,
-.gallery__tile:active {
+.btn:active {
   transform: translateY(var(--press));
 }
 
@@ -86,9 +80,7 @@ main,
   }
 
   .btn:hover,
-  .btn:active,
-  .gallery__tile:hover,
-  .gallery__tile:active {
+  .btn:active {
     transform: none;
   }
 

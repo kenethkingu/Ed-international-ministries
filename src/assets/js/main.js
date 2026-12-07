@@ -5,6 +5,7 @@ import { site } from "./content.js";
 import { renderFollow } from "./follow.js";
 import { renderFooter } from "./footer.js";
 import { renderGallery } from "./gallery.js";
+import { initShowMore } from "./gallery-more.js";
 import { renderHeroPrimary } from "./hero-actions.js";
 import { renderHeroPhoto } from "./hero-photo.js";
 import { initHeroIntro } from "./hero-intro.js";
@@ -12,7 +13,6 @@ import { icon } from "./icons.js";
 import { initIconDraw } from "./icon-draw.js";
 import { dictionary, initialLanguage, saveLanguage } from "./lang.js";
 import { renderLocation } from "./location.js";
-import { renderPhotosHeader } from "./photos-header.js";
 import { renderNewHere, syncNewHereLinks } from "./new-here.js";
 import { observeReveal } from "./reveal.js";
 import { renderServiceLine } from "./service-line.js";
@@ -101,7 +101,6 @@ function setLanguage(code) {
   renderAbout(aboutUsSection, dict, code);
   renderClosing(closingBand, code);
   renderHeroPhoto(hero, code);
-  renderPhotosHeader(gallerySection, code);
   if (!aboutUsSection.hidden) {
     toneBetween(aboutUsSection, ABOUT_TONE_ABOVE, toned.find((section) => !section.hidden)?.dataset.tone);
   }
@@ -128,3 +127,4 @@ setLanguage(current);
 observeReveal(document.querySelectorAll("[data-reveal]"));
 initStaggerReveal();
 initIconDraw();
+initShowMore(gallerySection);

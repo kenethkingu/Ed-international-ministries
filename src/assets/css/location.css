@@ -1,6 +1,16 @@
 .video-frame--location {
   --frame-width: 22rem;
-  --frame-ratio: auto;
+  --frame-ratio: 720 / 1160;
+  --play-left: 59%;
+}
+
+.video-frame--location .cover,
+.video-frame--location .cover__poster {
+  height: 100%;
+}
+
+.video-frame--location .cover__poster {
+  object-fit: cover;
 }
 
 .location__layout {

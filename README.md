@@ -19,9 +19,9 @@ src/assets/js/about-icons.js  the six pillar icons (inline SVG, stroke only)
 src/assets/js/stagger-reveal.js  gold rules, value cards and closing band reveal
 src/assets/js/icon-draw.js  pillar icons drawing themselves once
 src/assets/js/back-to-top.js, hero-intro.js  back to top button, tagline writing effect
-src/assets/js/hero-photo.js, photos-header.js  hero photo alt text and focus, image header of "Photos"
+src/assets/js/hero-photo.js  hero photo alt text and focus
 src/assets/css/             styles, one file per feature (about.css, about-motion.css ...)
-src/assets/img/             images, including location-poster-v2.webp
+src/assets/img/             images, including location-poster-v3.webp
 src/assets/video/           location-v2.mp4 (the "Our Location" video)
 scripts/build.mjs           copies src to dist and generates the QR codes
 vercel.json                 Vercel settings and security headers
@@ -144,12 +144,12 @@ landmark: { en: "Next to the market", sw: "Karibu na soko" },
   Welcome to Ed International Ministries.
   ```
 
-- Location video: `src/assets/video/location-v2.mp4`, with its cover picture
-  `src/assets/img/location-poster-v2.webp`, both 720 x 1160. If the size ever
-  changes, update `width` and `height` on the `<video>` tag in `src/index.html`.
+- Location video: `locationVideo` in `content.js`: `src` (`location-v2.mp4`, 720 x 1160),
+  its cover picture `location-poster-v3.webp` (720 x 1080) and their sizes. The video
+  starts when the play button is pressed; its controls appear after that.
 - `/assets/video/*` is cached for a year, and so are the images. A replaced
   video or poster must always get a new file name, and the name must be updated
-  in `src/index.html` or `content.js`, otherwise returning visitors keep the old one.
+  in `content.js`, otherwise returning visitors keep the old one.
 
 ## Praise and Worship video
 
@@ -176,33 +176,36 @@ file name, and the new name must be written in `content.js`.
 
 ## Photos
 
-The "Photos" section shows the pictures in `photos`. Leave the list empty to
-hide the section. Tapping a photo opens it large, with Previous, Next and Close
-buttons, arrow keys and swiping.
+The "Photos" section shows the pictures in `photos`, in this order. Leave the list
+empty to hide the section. Tapping a photo opens it large, with Previous, Next and
+Close buttons, arrow keys, swiping and a "3 of 11" counter.
 
 ```js
-photos: [
-  {
-    src: "/assets/img/gallery-1.webp",
-    width: 1080,
-    height: 586,
-    alt: { en: "The congregation worshipping", sw: "Waumini wakiabudu" },
-    focus: "50% 25%",
-  },
-],
+{
+  src: "/assets/img/eim-joy-clean.jpg",
+  width: 1080,
+  height: 717,
+  widths: [640, 1024, 1080],
+  focalPoint: "45% 30%",
+  alt: { en: "...", sw: "..." },
+},
 ```
 
-- `src`: path of the picture inside `src/assets/img/`.
-- `width` and `height`: the real size of the file in pixels.
-- `alt`: a short, meaningful description in both languages. It is also the caption.
-- `focus` (optional): which part of the picture stays in view when it is cropped
-  into a tile, as `"horizontal% vertical%"`. The default is `"50% 35%"`, which
-  keeps heads in frame. Use a smaller second number (for example `"50% 15%"`) to
-  show more of the top, or a larger one to show more of the bottom.
+- `src`: the largest JPEG, inside `src/assets/img/`. The page also needs the WebP
+  with the same name (`eim-joy-clean.webp`) and, for each smaller width in `widths`,
+  `eim-joy-clean-640.webp`, `eim-joy-clean-640.jpg` and so on.
+- `width` and `height`: the real size of the largest file in pixels.
+- `widths`: the sizes you made, ending with the full width.
+- `focalPoint` (optional, default `"50% 35%"`): the part kept in view when the photo is
+  cropped into a tile, as `"horizontal% vertical%"`. Put it on the faces.
+- `alt`: a plain description in both languages. It is also the lightbox caption.
 
-To add a photo, copy the file into `src/assets/img/`, then add one more entry.
-The first photo is shown largest. Four to six photos look best, and up to twelve
-are laid out without gaps. Export each photo 1080 pixels wide as WebP.
+The first photo is the large lead tile. Put the best photo first. The first six photos
+show; if there are more, a "Show more photos" button (with the number still hidden in a
+gold badge) reveals the rest, and "Show fewer photos" folds them away again. Hidden photos
+are not downloaded until shown. To add a photo, export it 1080 pixels wide, make the
+WebP and JPEG sizes above, copy them into `src/assets/img/` and add one entry. Use new
+file names when you replace a picture, because files are cached for a year.
 
 ## New here
 
@@ -254,17 +257,6 @@ The welcome video and the welcome paragraph share one band right after the hero.
 The Location video is set in `locationVideo` and starts only when the play button is
 pressed; its controls appear after that.
 
-## Photos header image
-
-`photoBand` in `content.js` is the wide photo behind the "Photos" title: `image`
-(the largest JPEG), `width`, `height`, `widths`, `alt`, optional `caption` and
-`focalPoint` (`"50% 23%"` keeps the baked-in logo fully in view). For each width in
-`widths` below the full width, keep `name-640.webp` and `name-640.jpg` beside
-`name.webp` and `name.jpg` (the full size). With an empty `image`, "Photos" is a plain
-heading. To swap it, add the files under new names (images and videos are cached for a
-year, so a reused name would keep showing the old one) and change `image`. The same
-rule applies to a replaced video in `/assets/video/`.
-
 ## Hero buttons
 
 The gold button in the hero is "Get directions" (it opens `visit.mapsUrl`).
@@ -311,7 +303,8 @@ Added in this round (please have someone from the church read them):
 - Pillars: Meza ya Bwana, Ukuaji, Ubatizo, Uanafunzi, Roho, Misheni.
 - Follow us QR toggle: "Ficha msimbo wa QR".
 - Location video play button: "Cheza video ya mahali".
-- Photo alt texts (in `content.js`): "Mchungaji akiomba kwenye mimbari"; "Mwabudu akiwa ameinua mikono wazi, akiimba kwa furaha wakati wa ibada"; "Mpiga ngoma akipiga wakati wa ibada"; "Waabudu wakikumbatiana na kuomba pamoja"; "Mshiriki wa timu ya ibada akipiga ngoma ya konga wakati wa ibada"; "Kiongozi wa ibada akiimba huku ameinua mkono mmoja"; "Kiongozi wa ibada akiimba kwa kutumia kipaza sauti".
+- Photo alt texts (in `content.js`): "Mwabudu akiwa ameinua mikono wazi, akiimba kwa furaha wakati wa ibada"; "Mchungaji akiomba kwenye mimbari"; "Waabudu wakikumbatiana na kuomba pamoja"; "Kiongozi wa ibada akiimba huku ameinua mkono mmoja"; "Mpiga ngoma akipiga wakati wa ibada"; "Kiongozi wa ibada akiimba kwa kutumia kipaza sauti"; "Mshiriki wa timu ya ibada akipiga ngoma ya konga wakati wa ibada".
+- Gallery: "Onyesha picha zaidi", "Onyesha picha chache", and the counter "{n} kati ya {total}".
 
 ## Fields still empty and hidden
 
