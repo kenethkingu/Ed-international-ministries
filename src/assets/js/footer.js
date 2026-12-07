@@ -1,17 +1,26 @@
 import { phoneFooterItems } from "./contact.js";
 import { site } from "./content.js";
 import { el } from "./dom.js";
-import { icon } from "./icons.js";
+import { hasIcon, icon } from "./icons.js";
 import { translate } from "./lang.js";
 import { localized } from "./localized.js";
 import { safeHttpsUrl } from "./safe-url.js";
 import { localizedTime } from "./schedule.js";
-import { socialItem, validSocials } from "./social-links.js";
+import { validSocials } from "./social-links.js";
+
+function socialButton(social) {
+  const link = el(
+    "a",
+    { href: social.url, target: "_blank", rel: "noopener noreferrer", "aria-label": social.name },
+    [hasIcon(social.id) ? icon(social.id) : social.name],
+  );
+  return el("li", {}, [link]);
+}
 
 function renderSocial(footer) {
   const socials = validSocials();
   footer.querySelector("[data-footer-social]").hidden = socials.length === 0;
-  footer.querySelector("[data-footer-social-list]").replaceChildren(...socials.map(socialItem));
+  footer.querySelector("[data-footer-social-list]").replaceChildren(...socials.map(socialButton));
 }
 
 function renderPhones(footer) {
