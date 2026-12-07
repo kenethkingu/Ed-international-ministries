@@ -22,7 +22,7 @@ export function applyTones(sections) {
   });
 }
 
-export function toneBetween(section, aboveTone, below) {
-  const taken = new Set([aboveTone, below?.dataset.tone]);
+export function toneBetween(section, aboveTone, belowTone) {
+  const taken = new Set([aboveTone, belowTone]);
   section.dataset.tone = [MID, DARK, LIGHT].find((tone) => !taken.has(tone));
 }

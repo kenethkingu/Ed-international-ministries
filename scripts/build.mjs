@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import en from "../src/assets/js/i18n/en.js";
 import { site } from "../src/assets/js/content.js";
+import { heroModifier, heroPicture, heroPreload } from "./hero-fragments.mjs";
 import { jsonLd, noscriptFallback, videoPoster } from "./html-fragments.mjs";
 import { writeQrFiles } from "./qr.mjs";
 import { validSocials } from "../src/assets/js/social-links.js";
@@ -18,6 +19,9 @@ const JUNK_SUFFIX = ":Zone.Identifier";
 function fill(text) {
   return text
     .replaceAll("%SITE_URL%", origin)
+    .replace("%HERO_PRELOAD%", heroPreload(site.hero, srcDir))
+    .replace("%HERO_MODIFIER%", heroModifier(site.hero, srcDir))
+    .replace("<!--HERO_PICTURE-->", heroPicture(site.hero, srcDir))
     .replace("<!--JSON_LD-->", jsonLd(site, origin, en.meta.description))
     .replace("<!--NOSCRIPT_FALLBACK-->", noscriptFallback(site, en))
     .replace("<!--WELCOME_POSTER-->", videoPoster(site.welcomeVideo))

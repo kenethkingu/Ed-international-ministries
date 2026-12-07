@@ -8,7 +8,6 @@ export default {
   languageLabel: "Lugha",
   backToTop: "Rudi juu",
   hero: {
-    eyebrow: "Karibu",
     tagline1: "Familia Imara,",
     tagline2: "Kanisa Imara!",
     follow: "Tufuate",
@@ -23,12 +22,12 @@ export default {
     vision: "Dira",
     mission: "Dhamira",
     values: "Misingi Yetu",
-    strategies: "Mikakati yetu",
   },
   follow: {
     title: "Tufuate",
     cta: "Tufuate kwenye {name}",
     showQr: "Onyesha msimbo wa QR",
+    hideQr: "Ficha msimbo wa QR",
     qrAlt: "Msimbo wa QR wa ukurasa wa {name} {handle}",
   },
   invite: {
@@ -69,7 +68,6 @@ export default {
   },
   newHere: {
     title: "Mgeni?",
-    start: "Mgeni? Anza hapa",
   },
   location: {
     title: "Mahali Tulipo",

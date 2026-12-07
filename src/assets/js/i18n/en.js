@@ -8,7 +8,6 @@ export default {
   backToTop: "Back to top",
   languageLabel: "Language",
   hero: {
-    eyebrow: "Welcome",
     tagline1: "A Strong Family,",
     tagline2: "A Strong Church!",
     follow: "Follow us",
@@ -23,12 +22,12 @@ export default {
     vision: "Vision",
     mission: "Mission",
     values: "Core Values",
-    strategies: "Our strategies",
   },
   follow: {
     title: "Follow us",
     cta: "Follow on {name}",
     showQr: "Show QR code",
+    hideQr: "Hide QR code",
     qrAlt: "QR code for the {name} page {handle}",
   },
   invite: {
@@ -69,7 +68,6 @@ export default {
   },
   newHere: {
     title: "New here?",
-    start: "New here? Start here",
   },
   location: {
     title: "Our Location",

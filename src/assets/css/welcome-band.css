@@ -1,0 +1,7 @@
+.welcome-band {
+  padding: calc(var(--space-6) * 2 / 3) 0;
+}
+
+.welcome-band:has(#welcome[hidden]) {
+  display: none;
+}

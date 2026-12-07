@@ -2,8 +2,6 @@ import { el } from "./dom.js";
 import { translate } from "./lang.js";
 import { validSocials } from "./social-links.js";
 
-const WIDE_SCREEN = "(min-width: 720px)";
-
 function externalLink(props) {
   return el("a", { ...props, target: "_blank", rel: "noopener noreferrer" });
 }
@@ -19,10 +17,13 @@ function qrBox(social, dict) {
     loading: "lazy",
     decoding: "async",
   });
-  return el("details", { className: "qr-box" }, [
-    el("summary", { text: translate(dict, "follow.showQr") }),
-    el("div", { className: "qr-frame" }, [image]),
-  ]);
+  const summary = el("summary", { text: translate(dict, "follow.showQr"), "aria-expanded": "false" });
+  const details = el("details", { className: "qr-box" }, [summary, el("div", { className: "qr-frame" }, [image])]);
+  details.addEventListener("toggle", () => {
+    summary.textContent = translate(dict, details.open ? "follow.hideQr" : "follow.showQr");
+    summary.setAttribute("aria-expanded", String(details.open));
+  });
+  return details;
 }
 
 function card(social, dict) {
@@ -41,8 +42,4 @@ function card(social, dict) {
 
 export function renderFollow(container, dict) {
   container.replaceChildren(...validSocials().map((social) => card(social, dict)));
-  const open = globalThis.matchMedia(WIDE_SCREEN).matches;
-  for (const details of container.querySelectorAll("details")) {
-    details.open = open;
-  }
 }

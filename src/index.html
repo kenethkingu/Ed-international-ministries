@@ -21,6 +21,7 @@
 
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  %HERO_PRELOAD%
   <link rel="preload" href="/assets/fonts/lora.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
@@ -28,11 +29,14 @@
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/sections.css">
   <link rel="stylesheet" href="/assets/css/video-frame.css">
+  <link rel="stylesheet" href="/assets/css/hero-photo.css">
   <link rel="stylesheet" href="/assets/css/welcome.css">
+  <link rel="stylesheet" href="/assets/css/welcome-band.css">
   <link rel="stylesheet" href="/assets/css/schedule.css">
   <link rel="stylesheet" href="/assets/css/worship.css">
   <link rel="stylesheet" href="/assets/css/new-here.css">
   <link rel="stylesheet" href="/assets/css/location.css">
+  <link rel="stylesheet" href="/assets/css/photo-band.css">
   <link rel="stylesheet" href="/assets/css/gallery.css">
   <link rel="stylesheet" href="/assets/css/lightbox.css">
   <link rel="stylesheet" href="/assets/css/action-bar.css">
@@ -60,10 +64,10 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero%HERO_MODIFIER%" aria-labelledby="hero-title" data-hero>
+      <!--HERO_PICTURE-->
       <div class="hero__inner">
         <div class="hero__content">
-          <p class="eyebrow" data-i18n="hero.eyebrow">Welcome</p>
           <h1 class="hero__title" id="hero-title">Ed International Ministries</h1>
           <span class="rule" aria-hidden="true"></span>
           <p class="hero__tagline">
@@ -76,10 +80,14 @@
           </div>
           <div class="hero__actions">
             <a class="btn btn--primary" target="_blank" rel="noopener noreferrer" data-hero-primary data-i18n="location.directions" hidden>Get directions</a>
-            <a class="btn btn--outline" href="#follow" data-i18n="hero.follow">Follow us</a>
+            <a class="hero__follow" href="#follow" data-i18n="hero.follow">Follow us</a>
           </div>
-          <a class="hero__newhere" href="#new-here" data-new-here-link data-i18n="newHere.start" hidden>New here? Start here</a>
         </div>
+      </div>
+    </section>
+
+    <div class="section welcome-band" data-tone="mid" data-reveal>
+      <div class="container">
         <div class="welcome" id="welcome">
           <div class="video-frame video-frame--vertical" data-welcome-frame><!--WELCOME_POSTER--></div>
           <p class="welcome__leader" data-welcome-leader hidden>
@@ -89,7 +97,7 @@
           <a class="btn btn--outline welcome__link" href="%WELCOME_URL%" target="_blank" rel="noopener noreferrer"><span data-i18n="welcome.watch">Watch on YouTube</span></a>
         </div>
       </div>
-    </section>
+    </div>
 
     <section class="about" id="about" aria-labelledby="about-title" data-reveal>
       <div class="container">
@@ -114,10 +122,6 @@
           <h3 class="about-us__heading" data-about-pillars-title hidden></h3>
           <ul class="pillars" data-about-pillars></ul>
         </div>
-        <details class="strategies" data-about-strategies-block>
-          <summary data-i18n="aboutUs.strategies">Our strategies</summary>
-          <ul class="strategies__list" data-about-strategies></ul>
-        </details>
       </div>
     </section>
 
@@ -178,6 +182,14 @@
         </div>
       </div>
     </section>
+
+    <figure class="photo-band" data-photo-band data-reveal hidden>
+      <picture>
+        <source type="image/webp" data-photo-band-webp>
+        <img class="photo-band__image" alt="" loading="lazy" decoding="async">
+      </picture>
+      <figcaption class="photo-band__caption" hidden></figcaption>
+    </figure>
 
     <section class="section gallery" id="gallery" aria-labelledby="gallery-title" data-tone="light" data-reveal hidden>
       <div class="container">

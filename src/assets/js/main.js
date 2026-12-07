@@ -6,11 +6,13 @@ import { renderFollow } from "./follow.js";
 import { renderFooter } from "./footer.js";
 import { renderGallery } from "./gallery.js";
 import { renderHeroPrimary } from "./hero-actions.js";
+import { renderHeroPhoto } from "./hero-photo.js";
 import { initHeroIntro } from "./hero-intro.js";
 import { icon } from "./icons.js";
 import { initIconDraw } from "./icon-draw.js";
 import { dictionary, initialLanguage, saveLanguage } from "./lang.js";
 import { renderLocation } from "./location.js";
+import { renderPhotoBand } from "./photo-band.js";
 import { renderNewHere, syncNewHereLinks } from "./new-here.js";
 import { observeReveal } from "./reveal.js";
 import { renderServiceLine } from "./service-line.js";
@@ -23,6 +25,9 @@ import { renderWelcome } from "./welcome-video.js";
 import { renderWorship } from "./worship.js";
 
 const followList = document.querySelector("#follow-cards");
+const hero = document.querySelector("[data-hero]");
+const welcomeBand = document.querySelector(".welcome-band");
+const photoBand = document.querySelector("[data-photo-band]");
 const aboutUsSection = document.querySelector("#about-us");
 const closingBand = document.querySelector("[data-about-closing]");
 const visitSection = document.querySelector("#visit");
@@ -32,7 +37,6 @@ const locationSection = document.querySelector("#location");
 const gallerySection = document.querySelector("#gallery");
 const welcome = document.querySelector("#welcome");
 const heroPrimary = document.querySelector("[data-hero-primary]");
-const newHereLinks = document.querySelectorAll("[data-new-here-link]");
 const serviceLine = document.querySelector("[data-service-line]");
 const serviceBadge = document.querySelector("[data-service-badge]");
 const actionBar = document.querySelector("[data-action-bar]");
@@ -42,6 +46,8 @@ const toggles = document.querySelectorAll("[data-lang]");
 const toned = [visitSection, worshipSection, newHereSection, locationSection, gallerySection];
 
 const ABOUT_TONE_ABOVE = "light";
+const WELCOME_TONE_ABOVE = "dark";
+const WELCOME_TONE_BELOW = "light";
 const SWITCHING_CLASS = "is-switching";
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const MS_PER_SECOND = 1000;
@@ -91,15 +97,18 @@ function setLanguage(code) {
   renderVisit(visitSection, dict, code);
   renderWorship(worshipSection, dict);
   renderNewHere(newHereSection, code);
-  syncNewHereLinks(newHereSection, newHereLinks, footerLinks, dict);
+  syncNewHereLinks(newHereSection, footerLinks, dict);
   renderFooter(footer, dict, code);
   renderLocation(locationSection, code);
   renderGallery(gallerySection, dict, code);
   applyTones(toned);
   renderAbout(aboutUsSection, dict, code);
   renderClosing(closingBand, code);
+  renderHeroPhoto(hero, code);
+  renderPhotoBand(photoBand, code);
+  toneBetween(welcomeBand, WELCOME_TONE_ABOVE, WELCOME_TONE_BELOW);
   if (!aboutUsSection.hidden) {
-    toneBetween(aboutUsSection, ABOUT_TONE_ABOVE, toned.find((section) => !section.hidden));
+    toneBetween(aboutUsSection, ABOUT_TONE_ABOVE, toned.find((section) => !section.hidden)?.dataset.tone);
   }
   for (const button of toggles) {
     button.setAttribute("aria-pressed", String(button.dataset.lang === code));

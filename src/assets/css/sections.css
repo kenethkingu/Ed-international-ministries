@@ -21,8 +21,8 @@
 }
 
 .brand__logo {
-  width: 3.5rem;
-  height: 3.5rem;
+  width: 3rem;
+  height: 3rem;
   border-radius: 50%;
   box-shadow:
     0 0 0 2px var(--teal-800),
@@ -84,10 +84,6 @@
   margin: var(--space-hero-rule-above) 0 var(--space-hero-rule-below);
 }
 
-.hero .eyebrow {
-  color: var(--gold-light);
-}
-
 .hero__title {
   margin-top: 0.5rem;
   font: 700 clamp(2.5rem, 9vw, 4.75rem) / 1.08 var(--font-serif);
@@ -122,24 +118,14 @@
 
 @media (min-width: 48rem) {
   .brand__logo {
-    width: 4.5rem;
-    height: 4.5rem;
+    width: 3.5rem;
+    height: 3.5rem;
   }
 
   .hero {
     padding-top: var(--space-hero-pad-top-wide);
     padding-bottom: var(--space-hero-pad-top-wide);
   }
-}
-
-.hero__newhere {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  margin-top: 0.25rem;
-  color: var(--gold-light);
-  font-weight: 600;
-  text-underline-offset: 4px;
 }
 
 .hero__actions {

@@ -19,6 +19,7 @@ src/assets/js/about-icons.js  the six pillar icons (inline SVG, stroke only)
 src/assets/js/stagger-reveal.js  gold rules, value cards and closing band reveal
 src/assets/js/icon-draw.js  pillar icons drawing themselves once
 src/assets/js/back-to-top.js, hero-intro.js  back to top button, tagline writing effect
+src/assets/js/hero-photo.js, photo-band.js  hero photo alt text and focus, wide photo band
 src/assets/css/             styles, one file per feature (about.css, about-motion.css ...)
 src/assets/img/             images, including location-poster-v2.webp
 src/assets/video/           location-v2.mp4 (the "Our Location" video)
@@ -31,8 +32,7 @@ hidden completely.
 
 ## About us
 
-`about` in `content.js` holds the vision, mission, six core values, seven
-strategies, six pillars (an `icon` key and a bilingual `label`) and the closing
+`about` in `content.js` holds the vision, mission, six core values, six pillars (an `icon` key and a bilingual `label`) and the closing
 line. Each block hides when its data is empty, and the whole section hides when
 every block is empty. `showReason: false` keeps the "reason" text in the data
 but off the page; set it to `true` to show it under the mission. `pillarsTitle`
@@ -208,8 +208,7 @@ are laid out without gaps. Export each photo 1080 pixels wide as WebP.
 
 `newHere` holds questions and answers for first-time visitors. The section
 "New here?" appears only when the list has items. Write only what the church has
-confirmed. When it has items, a "New here? Start here" link also appears under
-the hero buttons, and "New here?" is added to the footer links.
+confirmed. When it has items, "New here?" is added to the footer links.
 
 ```js
 newHere: [
@@ -232,11 +231,39 @@ group with no data disappears. Facebook is listed in `socials` with an empty
 `src/index.html` for visitors without JavaScript, so change them there too if a
 link ever changes.
 
+## Hero photo
+
+`hero` in `content.js` sets an optional full-width photo behind the hero: `image`
+(a JPEG path), `width`, `height`, `widths` (sizes of the `name-640.jpg` style copies), `imageAlt` (English and Swahili) and
+`focalPoint` (for example `"50% 30%"`, the part kept in view on phones).
+
+The photo is used only when its source is at least 1600 pixels wide and
+`width` says so. The hero uses `eim-hero-hands-raised` (2160 px wide). With an empty `image` it is the teal gradient. The
+layout (at least 88% of the screen height, text at the bottom on phones, dark
+overlay on the photo) is the same either way. To add a sharp original, save it
+under a new file name such as `hero-2.jpg`; if `hero-2.webp` or `hero-2.avif` sit
+next to it they are used first. Then set `image`, `width` and `height`. The build
+writes the `<picture>` and the preload tag. Leave `imageAlt` empty if the photo
+is only decoration.
+
+The welcome video sits in its own band right after the hero.
+
+## Photo band
+
+`photoBand` in `content.js` is the wide people photo above "Photos": `image`
+(the largest JPEG), `width`, `height`, `widths`, `alt`, optional `caption` and
+`focalPoint`. For each width in `widths` below the full width, keep
+`name-640.webp` and `name-640.jpg` beside `name.webp` and `name.jpg` (the full
+size). A caption, when given, gets a soft dark overlay; an empty caption hides.
+An empty `image` hides the band. To swap it, add the files under new names (images
+and videos are cached for a year, so a reused name would keep showing the old one)
+and change `image`. The same rule applies to a replaced video in `/assets/video/`.
+
 ## Hero buttons
 
 The gold button in the hero is "Get directions" (it opens `visit.mapsUrl`).
 If `mapsUrl` is empty or invalid it becomes "Service times", and it is hidden
-if there is no schedule either. The second button is "Follow us".
+if there is no schedule either. The second link is "Follow us".
 
 ## Keeping the site fresh
 
@@ -275,8 +302,9 @@ Added in this round (please have someone from the church read them):
 - Labels: "Kuhusu sisi", "Dira", "Dhamira", "Misingi Yetu", "Mikakati yetu".
 - Vision, mission and the optional reason text.
 - Core values: Maisha Yanayomtazama Kristo; Uanafunzi wa Familia, Kweli ya Biblia; Mahusiano ya Makusudi Yanayojengwa juu ya Kristo; Kuishi Kimisheni, Agizo Kuu; Uongozi wa Utumishi; Mabadiliko Yanayoongozwa na Roho.
-- Strategies: Mafunzo ya Uanafunzi wa Familia; Miradi ya Kujenga Jamii; Elimu ya Biblia na Ukuzaji wa Viongozi; Programu za Maisha ya Kimisheni; Ushirikiano wa Kidijitali na Kituo cha Rasilimali; Ushirikiano na Makanisa Mengine; Huduma ya Nje na Tathmini ya Athari.
 - Pillars: Meza ya Bwana, Ukuaji, Ubatizo, Uanafunzi, Roho, Misheni.
+- Follow us QR toggle: "Ficha msimbo wa QR".
+- Photo alt texts (in `content.js`): "Mchungaji akiomba kwenye mimbari"; "Mwabudu akiwa ameinua mikono wazi, akiimba kwa furaha wakati wa ibada"; "Mpiga ngoma akipiga wakati wa ibada"; "Waabudu wakikumbatiana na kuomba pamoja"; "Mshiriki wa timu ya ibada akipiga ngoma ya konga wakati wa ibada"; "Kiongozi wa ibada akiimba huku ameinua mkono mmoja"; "Kiongozi wa ibada akiimba kwa kutumia kipaza sauti".
 
 ## Fields still empty and hidden
 

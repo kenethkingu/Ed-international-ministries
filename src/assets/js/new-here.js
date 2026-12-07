@@ -32,11 +32,8 @@ function footerItem(list, section) {
   return item;
 }
 
-export function syncNewHereLinks(section, links, footerList, dict) {
+export function syncNewHereLinks(section, footerList, dict) {
   const shown = !section.hidden;
-  for (const link of links) {
-    link.hidden = !shown;
-  }
   if (!shown) {
     footerList.querySelector(`[${FOOTER_ATTRIBUTE}]`)?.remove();
     return;

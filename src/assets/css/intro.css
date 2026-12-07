@@ -56,7 +56,6 @@
 
 .intro-play .hero__tagline > .accent {
   width: fit-content;
-  margin-inline: auto;
   animation-duration: var(--intro-line2);
   animation-delay: calc(var(--intro-line1-start) + var(--intro-line1));
 }

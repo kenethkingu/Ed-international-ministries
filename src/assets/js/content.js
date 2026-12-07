@@ -60,6 +60,26 @@ export const site = {
     durationSeconds: 32,
     captions: [],
   },
+  hero: {
+    image: "/assets/img/eim-hero-hands-raised.jpg",
+    width: 2160,
+    height: 1412,
+    widths: [640, 1024, 1600, 2160],
+    imageAlt: { en: "", sw: "" },
+    focalPoint: "60% 40%",
+  },
+  photoBand: {
+    image: "/assets/img/eim-joy.jpg",
+    width: 1080,
+    height: 717,
+    widths: [640, 1024, 1080],
+    alt: {
+      en: "Worshipper with open arms, singing in joy during a service",
+      sw: "Mwabudu akiwa ameinua mikono wazi, akiimba kwa furaha wakati wa ibada",
+    },
+    caption: { en: "", sw: "" },
+    focalPoint: "50% 35%",
+  },
   visit: {
     schedule: [
       {
@@ -137,27 +157,6 @@ export const site = {
       { en: "Servant Leadership", sw: "Uongozi wa Utumishi" },
       { en: "Spirit-Led Transformation", sw: "Mabadiliko Yanayoongozwa na Roho" },
     ],
-    strategies: [
-      { en: "Family Discipleship Training", sw: "Mafunzo ya Uanafunzi wa Familia" },
-      { en: "Community-Building Initiatives", sw: "Miradi ya Kujenga Jamii" },
-      {
-        en: "Biblical Education and Leadership Development",
-        sw: "Elimu ya Biblia na Ukuzaji wa Viongozi",
-      },
-      { en: "Missional Living Programs", sw: "Programu za Maisha ya Kimisheni" },
-      {
-        en: "Digital Engagement and Resource Hub",
-        sw: "Ushirikiano wa Kidijitali na Kituo cha Rasilimali",
-      },
-      {
-        en: "Partnership and Church Collaboration",
-        sw: "Ushirikiano na Makanisa Mengine",
-      },
-      {
-        en: "Outreach and Impact Evaluation",
-        sw: "Huduma ya Nje na Tathmini ya Athari",
-      },
-    ],
     pillarsTitle: { en: "", sw: "" },
     pillars: [
       { icon: "cup", label: { en: "Communion", sw: "Meza ya Bwana" } },
@@ -219,6 +218,60 @@ export const site = {
       alt: {
         en: "Worshippers lifting their hands in prayer",
         sw: "Waabudu wakiinua mikono kwa maombi",
+      },
+    },
+    {
+      src: "/assets/img/eim-drummer.webp",
+      width: 1080,
+      height: 703,
+      alt: {
+        en: "Worship team member playing the conga drum during a service",
+        sw: "Mshiriki wa timu ya ibada akipiga ngoma ya konga wakati wa ibada",
+      },
+    },
+    {
+      src: "/assets/img/eim-raised.webp",
+      width: 1080,
+      height: 716,
+      alt: {
+        en: "Worship leader singing with one hand raised",
+        sw: "Kiongozi wa ibada akiimba huku ameinua mkono mmoja",
+      },
+    },
+    {
+      src: "/assets/img/eim-singer.webp",
+      width: 1080,
+      height: 705,
+      alt: {
+        en: "Worship leader singing with a microphone",
+        sw: "Kiongozi wa ibada akiimba kwa kutumia kipaza sauti",
+      },
+    },
+    {
+      src: "/assets/img/eim-pastor-pulpit.webp",
+      width: 1080,
+      height: 712,
+      alt: {
+        en: "Pastor praying at the pulpit",
+        sw: "Mchungaji akiomba kwenye mimbari",
+      },
+    },
+    {
+      src: "/assets/img/eim-drummer-plaid.webp",
+      width: 1080,
+      height: 710,
+      alt: {
+        en: "Drummer playing during a service",
+        sw: "Mpiga ngoma akipiga wakati wa ibada",
+      },
+    },
+    {
+      src: "/assets/img/eim-embrace.webp",
+      width: 1080,
+      height: 715,
+      alt: {
+        en: "Worshippers embracing and praying together",
+        sw: "Waabudu wakikumbatiana na kuomba pamoja",
       },
     },
   ],

@@ -71,22 +71,11 @@ function renderPillars(block, lang) {
   return items.length > 0;
 }
 
-function renderStrategies(block, lang) {
-  const items = site.about.strategies
-    .map((value) => text(value, lang))
-    .filter(Boolean)
-    .map((title) => el("li", { text: title }));
-  block.hidden = items.length === 0;
-  block.querySelector("[data-about-strategies]").replaceChildren(...items);
-  return items.length > 0;
-}
-
 export function renderAbout(section, dict, lang) {
   const shown = [
     renderStatements(section.querySelector("[data-about-statements]"), dict, lang),
     renderValues(section.querySelector("[data-about-values-block]"), lang),
     renderPillars(section.querySelector("[data-about-pillars-block]"), lang),
-    renderStrategies(section.querySelector("[data-about-strategies-block]"), lang),
   ];
   section.hidden = !shown.some(Boolean);
 }
