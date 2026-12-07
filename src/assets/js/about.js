@@ -39,9 +39,10 @@ function renderValues(block, lang) {
   const items = site.about.values
     .map((value) => text(value, lang))
     .filter(Boolean)
-    .map((title) =>
-      el("li", { className: "card value-card stagger-item" }, [
-        el("h4", { className: "value-card__title", text: title }),
+    .map((title, index) =>
+      el("li", { className: "value-card stagger-item" }, [
+        el("span", { className: "value-card__number", "aria-hidden": "true", text: String(index + 1) }),
+        el("p", { className: "value-card__text", text: title }),
       ]),
     );
   block.hidden = items.length === 0;

@@ -1,0 +1,71 @@
+.about-us__block {
+  margin-top: 2rem;
+}
+
+.about-us__block + .about-us__block {
+  margin-top: 3rem;
+}
+
+.about-us__heading {
+  margin-bottom: 1.25rem;
+  color: var(--label);
+  font: 600 1.35rem/1.2 var(--font-sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.values {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.value-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 8rem;
+  padding: 1.5rem 1.25rem;
+  border-top: 3px solid var(--gold);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+[data-tone="light"] .value-card {
+  background: var(--white);
+}
+
+.value-card__number {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--teal-800);
+  font: 700 0.9rem/1 var(--font-sans);
+}
+
+.value-card__text {
+  margin: 0;
+  color: var(--heading);
+  font: 600 1.125rem/1.35 var(--font-sans);
+}
+
+@media (min-width: 40rem) {
+  .values {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .values {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
